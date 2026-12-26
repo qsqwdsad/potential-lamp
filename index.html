@@ -182,6 +182,8 @@ dl.plan{display:grid;grid-template-columns:64px 1fr;gap:6px 10px;font-size:13px}
 .sug{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:8px}
 .arow{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:6px}
 .pv{max-height:88vh;overflow:auto}
+.rrbox{font-size:22px;font-weight:800;padding:5px 0;letter-spacing:-.4px}
+.pstrat{border-top:1px solid var(--line2);margin-top:4px}.pstrat summary{cursor:pointer;font-weight:700;padding:6px 0}
 .note{white-space:pre-wrap;background:var(--panel2);border-radius:10px;padding:12px;margin-top:6px;font-size:13.5px}
 #toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:99;display:grid;gap:8px}
 #toast div{background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;box-shadow:var(--shadow);font-size:13.5px}
@@ -290,7 +292,7 @@ const DEFAULTS = {
   exchanges:['Pionex (派網)','Binance','Bybit','OKX']
 };
 const EMOTIONS = ['冷靜','自信','猶豫','貪婪','恐懼','FOMO','報復','疲憊'];
-const TFS = ['1m','5m','15m','1h','4h','1D'];
+const TFS = ['1m','3m','5m','15m','30m','1h','2h','4h','1D','1W'];
 const COINS = ['BTC','ETH','SOL','BNB','XRP','DOGE','ADA','AVAX','LINK','SUI'];
 const S = {trades:[], grids:[], settings:null, D:{}, equity:0, view:'strategy', strat:null, anaTab:'score', onlyPlanned:true, range:'all', cal:new Date(), dim:'coin', limit:50, sort:'new',
   f:{q:'',status:'all',dir:'all',coin:'all',strategy:'all',date:''}};
@@ -329,6 +331,7 @@ const saveGrids = () => persist(() => IDB.setKV('grids', S.grids));
 
 /* ============ normalize ============ */
 function deriveTp(t){ const tot = sum(t.tps.map(x => x.pct)); t.tp = tot > 0 ? sum(t.tps.map(x => x.price * x.pct)) / tot : null; }
+function deriveSl(t){ const tot = sum(t.sls.map(x => x.pct)); t.sl = tot > 0 ? sum(t.sls.map(x => x.price * x.pct)) / tot : null; }
 function deriveClose(t){
   const cl = t.closes.slice().sort((a, b) => a.at < b.at ? -1 : a.at > b.at ? 1 : 0), tot = sum(cl.map(c => c.pct));
   t.closes = cl; t.feeClose = sum(cl.map(c => c.fee)); t.fees = t.feeOpen + t.feeClose + t.funding;
@@ -342,7 +345,7 @@ function norm(o){
   const t = {
     id:str(o.id || uid(), 40), coin:str(o.coin, 20).toUpperCase().trim(), dir:o.dir === 'Short' ? 'Short' : 'Long',
     lev:Math.max(1, Math.round(n(o.lev) || 1)), notional:n(o.notional), entry:n(o.entry), exit:n(o.exit), sl:n(o.sl), tp:n(o.tp),
-    mode:['isolated', 'split'].includes(o.mode) ? o.mode : 'cross', mbal:(n(o.mbal) > 0 ? n(o.mbal) : null), liqPx:(n(o.liqPx) > 0 ? n(o.liqPx) : null), htf:['up', 'down', 'range'].includes(o.htf) ? o.htf : '', ltf:['up', 'down', 'range'].includes(o.ltf) ? o.ltf : '', coreOk:!!o.coreOk, keyHit:!!o.keyHit, sigOk:!!o.sigOk, followed:['yes', 'no'].includes(o.followed) ? o.followed : '', exitReason:str(o.exitReason, 30), actual:n(o.actual), fees:0, feeOpen:0, feeClose:0, funding:0, closes:[], tps:[], openAt:str(o.openAt, 16), closeAt:null, exchange:str(o.exchange, 60), strategy:str(o.strategy, 60), tf:str(o.tf, 10),
+    mode:['isolated', 'split'].includes(o.mode) ? o.mode : 'cross', mbal:(n(o.mbal) > 0 ? n(o.mbal) : null), liqPx:(n(o.liqPx) > 0 ? n(o.liqPx) : null), htf:['up', 'down', 'range'].includes(o.htf) ? o.htf : '', ltf:['up', 'down', 'range'].includes(o.ltf) ? o.ltf : '', coreOk:!!o.coreOk, keyHit:!!o.keyHit, sigOk:!!o.sigOk, followed:['yes', 'no'].includes(o.followed) ? o.followed : '', exitReason:str(o.exitReason, 30), actual:n(o.actual), fees:0, feeOpen:0, feeClose:0, funding:0, closes:[], tps:[], sls:[], strats:[], openAt:str(o.openAt, 16), closeAt:null, exchange:str(o.exchange, 60), strategy:str(o.strategy, 60), tf:str(o.tf, 10),
     emotion:str(o.emotion, 20), rating:Math.min(5, Math.max(0, Math.round(n(o.rating) || 0))),
     checks:Array.isArray(o.checks) ? o.checks.map(x => str(x, 40)) : [], mistakes:Array.isArray(o.mistakes) ? o.mistakes.map(x => str(x, 60)) : [],
     notes:str(o.notes), review:str(o.review), shot:(typeof o.shot === 'string' && o.shot.startsWith('data:image/') && o.shot.length <= 700000) ? o.shot : null, demo:!!o.demo, updatedAt:Math.max(0, n(o.updatedAt) || 0), chartUrl:(typeof o.chartUrl === 'string' && /^https?:\/\/\S+$/i.test(o.chartUrl.trim()) && o.chartUrl.trim().length <= 500) ? o.chartUrl.trim() : ''
@@ -355,6 +358,11 @@ function norm(o){
   const ts = Array.isArray(o.tps) ? o.tps : (n(o.tp) != null ? [{price:o.tp, pct:100}] : []);
   t.tps = ts.slice(0, 10).map(x => ({price:n(x && x.price), pct:n(x && x.pct)})).filter(x => x.price > 0 && x.pct > 0 && x.pct <= 100);
   deriveTp(t);
+  const ss = Array.isArray(o.sls) ? o.sls : (n(o.sl) != null ? [{price:o.sl, pct:100}] : []);
+  t.sls = ss.slice(0, 10).map(x => ({price:n(x && x.price), pct:n(x && x.pct)})).filter(x => x.price > 0 && x.pct > 0 && x.pct <= 100);
+  deriveSl(t);
+  const st = Array.isArray(o.strats) ? o.strats : (o.strategy ? [o.strategy] : []);
+  t.strats = [...new Set(st.map(x => str(x, 60).trim()).filter(Boolean))].slice(0, 5); t.strategy = t.strats[0] || '';
   if (!t.coin || !(t.entry > 0) || !(t.notional > 0) || !re.test(t.openAt)) return null;
   return t;
 }
@@ -475,7 +483,7 @@ function stats(list, base){
 const pf = v => v == null ? '—' : v === Infinity ? '∞' : fmt(v, 2);
 function groupBy(list, keyFn, order){
   const m = {};
-  list.forEach(t => { const k = keyFn(t), d = S.D[t.id]; const g = m[k] || (m[k] = {k, n:0, w:0, net:0, gp:0, gl:0}); g.n++; g.net += d.net; if (d.net > 0) { g.w++; g.gp += d.net; } else if (d.net < 0) g.gl -= d.net; });
+  list.forEach(t => { const d = S.D[t.id]; [].concat(keyFn(t)).forEach(k => { const g = m[k] || (m[k] = {k, n:0, w:0, net:0, gp:0, gl:0}); g.n++; g.net += d.net; if (d.net > 0) { g.w++; g.gp += d.net; } else if (d.net < 0) g.gl -= d.net; }); });
   const a = Object.values(m);
   a.sort(order ? (x, y) => order.indexOf(x.k) - order.indexOf(y.k) : (x, y) => y.net - x.net);
   if (!order) a.sort((x, y) => y.net - x.net);
@@ -583,9 +591,9 @@ function filtered(){
     if (f.status === 'viol' && d.compliant) return false;
     if (f.dir !== 'all' && t.dir !== f.dir) return false;
     if (f.coin !== 'all' && t.coin !== f.coin) return false;
-    if (f.strategy !== 'all' && t.strategy !== f.strategy) return false;
+    if (f.strategy !== 'all' && !t.strats.includes(f.strategy)) return false;
     if (f.date && !(dayOf(t.openAt) === f.date || (t.closeAt && dayOf(t.closeAt) === f.date))) return false;
-    if (f.q && !`${t.coin} ${t.strategy} ${t.exchange} ${t.notes} ${t.review} ${t.mistakes.join(' ')}`.toLowerCase().includes(f.q.toLowerCase())) return false;
+    if (f.q && !`${t.coin} ${t.strats.join(' ')} ${t.exchange} ${t.notes} ${t.review} ${t.mistakes.join(' ')}`.toLowerCase().includes(f.q.toLowerCase())) return false;
     return true;
   });
   const nv = (t, k) => { const v = S.D[t.id][k]; return v == null ? -Infinity : v; };
@@ -602,7 +610,7 @@ function tradeRow(t){
   <td class="r num">${t.sl != null ? price(t.sl) : '<span class="warn">未設</span>'}<small>${t.tp != null ? 'TP ' + price(t.tp) : ''}</small></td>
   <td class="r num ${sgn(d.R)}">${d.R != null ? fmt(d.R, 2) + 'R' : '—'}</td>
   <td class="r num ${sgn(d.net != null ? d.net : d.partial)}"><b>${d.net != null ? money(d.net) : (d.closedPct > 0 ? money(d.partial) : '—')}</b><small>${d.roi != null ? pct(d.roi) + ' 保證金' + (t.actual != null ? ' · 實際' : '') : (d.closedPct > 0 ? '部分已實現' : '')}</small></td>
-  <td>${esc(t.strategy) || '<span class="muted">—</span>'}${d.sc.scored ? '<small><span class="tag ' + (d.sc.grade ? 'ok' : 'bad') + '">' + (d.sc.grade || '不做') + ' · ' + d.sc.score + ' 分</span></small>' : ''}</td>
+  <td>${esc(t.strats.join('、')) || '<span class="muted">—</span>'}${d.sc.scored ? '<small><span class="tag ' + (d.sc.grade ? 'ok' : 'bad') + '">' + (d.sc.grade || '不做') + ' · ' + d.sc.score + ' 分</span></small>' : ''}</td>
   <td>${t.exit != null ? dis : '<span class="muted">—</span>'}</td>
   <td class="r" style="white-space:nowrap"><button class="btn sm" data-act="edit" data-id="${t.id}">編輯</button> <button class="btn sm danger" data-act="del" data-id="${t.id}">刪除</button></td></tr>`;
 }
@@ -613,7 +621,7 @@ function renderRows(){
   $('#more').style.display = a.length > S.limit ? '' : 'none';
 }
 function vTrades(){
-  const f = S.f, coins = [...new Set(S.trades.map(t => t.coin))].sort(), strs = [...new Set(S.trades.map(t => t.strategy).filter(Boolean))].sort();
+  const f = S.f, coins = [...new Set(S.trades.map(t => t.coin))].sort(), strs = [...new Set(S.trades.flatMap(t => t.strats))].sort();
   const opt = (arr, cur, all) => `<option value="all">${all}</option>` + arr.map(x => `<option value="${esc(x)}" ${cur === x ? 'selected' : ''}>${esc(x)}</option>`).join('');
   later(renderRows);
   return `<div class="toolbar">
@@ -633,7 +641,7 @@ function vTrades(){
 
 const lvB = l => l <= 5 ? '1–5X' : l <= 10 ? '6–10X' : l <= 20 ? '11–20X' : l <= 50 ? '21–50X' : '50X 以上';
 const DIMS = {
-  coin:{n:'幣種', k:t => t.coin}, strategy:{n:'策略', k:t => t.strategy || '未分類'}, exchange:{n:'平台', k:t => t.exchange || '未填'},
+  coin:{n:'幣種', k:t => t.coin}, strategy:{n:'策略（用到多個會分別計入）', k:t => t.strats.length ? t.strats : '未分類'}, exchange:{n:'平台', k:t => t.exchange || '未填'},
   dir:{n:'方向', k:t => t.dir === 'Long' ? '多頭' : '空頭'}, lev:{n:'槓桿', k:t => lvB(t.lev), ord:['1–5X','6–10X','11–20X','21–50X','50X 以上']},
   wd:{n:'星期', k:t => '週' + '日一二三四五六'[new Date(t.openAt).getDay()], ord:['週一','週二','週三','週四','週五','週六','週日']},
   hour:{n:'開倉時段', k:t => { const h = Math.floor(+t.openAt.slice(11, 13) / 3) * 3; return `${pad(h)}–${pad(h + 3)}時`; }},
@@ -825,7 +833,7 @@ function vStrategy(){
   const cur = L.find(x => x.id === S.strat) || L[0]; S.strat = cur.id;
   const rows = [['適用市場結構', cur.structure], ['進場條件', cur.entry], ['停損', cur.stop], ['目標', cur.target], ['部位', cur.size]]
     .map(([k, v]) => `<div class="sp-row"><span>${k}</span><p>${v ? esc(v) : '<span class="muted">（還沒填，按「編輯」補上）</span>'}</p></div>`).join('');
-  const cl = dataset().all.filter(t => t.strategy === cur.name), a = aggR(cl), comp = cl.filter(t => S.D[t.id].compliant).length;
+  const cl = dataset().all.filter(t => t.strats.includes(cur.name)), a = aggR(cl), comp = cl.filter(t => S.D[t.id].compliant).length;
   const tile = (l, v, cls) => `<div class="kpi"><span>${l}</span><b class="${cls || ''}">${v}</b></div>`;
   return `<div class="pills">${L.map(x => `<button class="pill ${x.id === cur.id ? 'on' : ''}" data-act="stratsel" data-id="${x.id}">${esc(x.name)}</button>`).join('')}<button class="btn sm" data-act="stratnew">＋ 新增策略</button></div>
   <div class="card sp mb"><div class="sp-h"><div><small class="muted">我的策略（一頁化）</small><h2>${esc(cur.name)}</h2></div>
@@ -858,7 +866,7 @@ async function submitStrat(e){
   const i = L.findIndex(x => x.id === rec.id);
   if (i >= 0) {
     const old = L[i].name; L[i] = rec;
-    if (old !== name && S.trades.some(t => t.strategy === old)) { S.trades = S.trades.map(t => t.strategy === old ? {...t, strategy:name, updatedAt:Date.now()} : t); await persist(() => IDB.putMany(S.trades.filter(t => t.strategy === name))); }
+    if (old !== name && S.trades.some(t => t.strats.includes(old))) { S.trades = S.trades.map(t => { if (!t.strats.includes(old)) return t; const ns = t.strats.map(n => n === old ? name : n); return {...t, strats:ns, strategy:ns[0] || '', updatedAt:Date.now()}; }); await persist(() => IDB.putMany(S.trades.filter(t => t.strats.includes(name)))); }
   } else L.push(rec);
   S.strat = rec.id; await saveSettings(); recompute(); closeModal(); render(); toast('策略已儲存');
 }
@@ -968,46 +976,52 @@ async function submitGrid(e){
 function field(label, id, val, type = 'number', extra = ''){ return `<div class="field"><label class="fl" for="${id}">${label}</label><input type="${type}" id="${id}" value="${esc(val ?? '')}" ${extra}></div>`; }
 function openForm(id, preset){
   const s = S.settings, cur = s.strategies.find(x => x.id === S.strat) || s.strategies[0];
-  const t = id ? S.trades.find(x => x.id === id) : (preset || {dir:'Long', lev:10, openAt:nowLocal(), checks:[], mistakes:[], rating:0, emotion:'冷靜', fees:0, mode:'cross', closes:[], tps:[], strategy:(cur ? cur.name : ''), htf:'', ltf:'', followed:'', exitReason:'', exchange:(s.exchanges[0] || '')});
+  const t = id ? S.trades.find(x => x.id === id) : (preset || {dir:'Long', lev:10, openAt:nowLocal(), checks:[], mistakes:[], rating:0, emotion:'冷靜', fees:0, mode:'cross', closes:[], tps:[], sls:[], strats:(cur ? [cur.name] : []), htf:'', ltf:'', followed:'', exitReason:'', tf:'1h', exchange:(s.exchanges[0] || '')});
   if (!t) return;
   FORM = {shot:t.shot || null, editId:id || null, rating:t.rating || 0, checks:t.checks || []};
-  const names = s.strategies.map(x => x.name); if (t.strategy && !names.includes(t.strategy)) names.push(t.strategy);
+  const names = s.strategies.map(x => x.name); (t.strats || []).forEach(n => { if (!names.includes(n)) names.push(n); });
   const rad = (name, val, label, now) => `<label><input type="radio" name="${name}" value="${val}" ${now === val ? 'checked' : ''}><span>${label}</span></label>`;
   const ckb = (cid, label, on) => `<label class="chk"><input type="checkbox" id="${cid}" ${on ? 'checked' : ''}><span>${label}</span></label>`;
   const dl = (name, arr) => `<datalist id="${name}">${[...new Set(arr)].map(x => `<option value="${esc(x)}">`).join('')}</datalist>`;
+  const chips = names.map(n => `<label class="chip"><input type="checkbox" class="f_strat" value="${esc(n)}" ${(t.strats || []).includes(n) ? 'checked' : ''}>${esc(n)}</label>`).join('');
   openModal(`<div class="dlg"><div class="dh"><h2>${id ? '編輯交易' : '新增交易'}</h2><button class="btn sm" data-act="close">關閉</button></div>
   <form id="tf" novalidate><div class="db"><div class="fgrid"><div>
-    <div class="fs"><h4>① 進場前 <span class="muted" style="font-weight:400">· 先看右邊你的策略，再評分</span></h4>
-      <div class="field"><label class="fl" for="f_strat">策略</label><select id="f_strat" style="width:100%"><option value="">（不使用策略）</option>${names.map(n => `<option value="${esc(n)}" ${t.strategy === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></div>
+    <div class="fs"><h4>開單計畫</h4>
       <div class="row2"><div class="field"><label class="fl">方向</label><div class="seg">${rad('f_dir', 'Long', '多頭 Long', t.dir)}${rad('f_dir', 'Short', '空頭 Short', t.dir)}</div></div>
       ${field('幣種', 'f_coin', t.coin, 'text', 'list="dl_coin" placeholder="BTC" autocomplete="off" maxlength="20"')}</div>
-      <div class="row3">${field('開倉價', 'f_entry', t.entry, 'number', 'min="0" step="any"')}${field('止損價', 'f_sl', t.sl, 'number', 'min="0" step="any"')}${field('開倉時間', 'f_open', t.openAt, 'datetime-local')}</div>
-      <div class="field"><label class="fl">止盈價 (TP) <button type="button" class="btn sm" data-act="addtp" style="float:right;margin-top:-4px">＋ 分批止盈</button></label><div id="tps"></div><div id="tpsum" class="muted" style="font-size:12.5px"></div></div>
-      <div class="row2">${field('槓桿 (X)', 'f_lev', t.lev, 'number', 'min="1" step="1"')}${field('倉位價值 (USDT)', 'f_notional', t.notional, 'number', 'min="0" step="any" placeholder="看右邊的建議"')}</div>
+      <div class="row3">${field('進場點位', 'f_entry', t.entry, 'number', 'min="0" step="any"')}${field('槓桿 (X)', 'f_lev', t.lev, 'number', 'min="1" step="1"')}${field('倉位價值 (USDT)', 'f_notional', t.notional, 'number', 'min="0" step="any" placeholder="留空＝自動計算"')}</div>
+      <div class="field"><label class="fl">止盈 (TP) <span style="float:right;white-space:nowrap"><button type="button" class="btn sm" data-act="tpr" data-v="1.5">1.5R</button> <button type="button" class="btn sm" data-act="tpr" data-v="2">2R</button> <button type="button" class="btn sm" data-act="tpr" data-v="3">3R</button> <button type="button" class="btn sm" data-act="addtp">＋ 分批</button></span></label><div id="tps"></div><div id="tpsum" class="muted" style="font-size:12.5px"></div></div>
+      <div class="field"><label class="fl">止損 (SL) <button type="button" class="btn sm" data-act="addsl" style="float:right">＋ 分批</button></label><div id="sls"></div><div id="slsum" class="muted" style="font-size:12.5px"></div></div>
+      <div class="row2"><div class="field"><label class="fl" for="f_tf">時區（週期）</label><select id="f_tf" style="width:100%"><option value="">未填</option>${TFS.map(x => `<option ${t.tf === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+      <div class="field"><label class="fl">預期盈虧比（自動）</label><div id="rrbox" class="rrbox"></div></div></div></div>
+    <div class="fs"><h4>開單邏輯</h4>
+      <div class="field"><label class="fl">用到的策略（可複選：主策略、輔助策略都可以）</label><div class="chips">${chips || '<span class="muted">還沒有策略，先到「策略」頁新增</span>'}</div></div>
+      <div class="field"><label class="fl" for="f_notes">為什麼進這單？</label><textarea id="f_notes" maxlength="2000" rows="3" placeholder="看到什麼訊號、為什麼在這個價位進場">${esc(t.notes)}</textarea></div></div>
+    <details class="adv"><summary>進場評分（選填：結構與條件）</summary>
+      <p class="muted" style="font-size:12px;margin-bottom:8px">有勾選才會評分，並給等級與建議部位。</p>
       <div class="row2"><div class="field"><label class="fl">大週期結構（例如日線）</label><div class="seg sm">${rad('f_htf', 'up', '多頭', t.htf)}${rad('f_htf', 'range', '中性', t.htf)}${rad('f_htf', 'down', '空頭', t.htf)}</div></div>
       <div class="field"><label class="fl">小週期結構（例如 1 小時）</label><div class="seg sm">${rad('f_ltf', 'up', '多頭', t.ltf)}${rad('f_ltf', 'range', '中性', t.ltf)}${rad('f_ltf', 'down', '空頭', t.ltf)}</div></div></div>
-      ${ckb('f_core', '核心進場條件全部符合（照你的策略）', t.coreOk)}${ckb('f_key', '價格在關鍵區出現反應', t.keyHit)}${ckb('f_sig', '訊號 K 品質明確（實體、影線、收盤位置）', t.sigOk)}
-      <div class="row2" style="margin-top:8px"><div class="field"><label class="fl" for="f_emo">交易時情緒</label><select id="f_emo" style="width:100%">${EMOTIONS.map(x => `<option ${t.emotion === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div></div>
-      <div class="field"><label class="fl" for="f_notes">進場理由（選填）</label><textarea id="f_notes" maxlength="2000" rows="2">${esc(t.notes)}</textarea></div></div>
+      ${ckb('f_core', '核心進場條件全部符合（照你的策略）', t.coreOk)}${ckb('f_key', '價格在關鍵區出現反應', t.keyHit)}${ckb('f_sig', '訊號 K 品質明確（實體、影線、收盤位置）', t.sigOk)}</details>
     <details class="adv" ${id ? 'open' : ''}><summary>② 出場後再填（平倉、實際盈虧、有沒有照計畫）</summary>
       <div class="fs"><h4>平倉 <span class="muted" style="font-weight:400">· 可分批，累計 100% 才算結束</span> <span style="float:right;white-space:nowrap"><button type="button" class="btn sm" data-act="tp2close">依 TP 帶入</button> <button type="button" class="btn sm" data-act="addclose">＋ 新增平倉</button></span></h4><div id="closes"></div><div id="clsum" class="muted" style="font-size:12.5px"></div></div>
       ${field('實際盈虧 (USDT，選填)', 'f_actual', t.actual, 'number', 'step="any" placeholder="派網顯示的最終數字（已含費用），留空則系統推算"')}
       <div class="row2"><div class="field"><label class="fl">這筆有照計畫嗎？</label><div class="seg sm">${rad('f_fol', 'yes', '照計畫', t.followed)}${rad('f_fol', 'no', '沒照計畫', t.followed)}</div></div>
       <div class="field"><label class="fl" for="f_exr">出場原因</label><select id="f_exr" style="width:100%"><option value="">未填</option>${EXIT_REASONS.map(x => `<option ${t.exitReason === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div></div>
       <div class="field"><label class="fl" for="f_rev">復盤備註（當時的市場狀況、學到什麼）</label><textarea id="f_rev" maxlength="2000" rows="2">${esc(t.review)}</textarea></div></details>
-    <details class="adv"><summary>進階選填（保證金、費用、錯誤標籤、圖表）</summary>
+    <details class="adv"><summary>進階選填（保證金、費用、開倉時間、標籤、圖表）</summary>
       <div class="fs"><h4>保證金與強平</h4><div class="row3"><div class="field"><label class="fl" for="f_mode">保證金模式</label><select id="f_mode" style="width:100%"><option value="cross" ${(t.mode || 'cross') === 'cross' ? 'selected' : ''}>全倉</option><option value="isolated" ${t.mode === 'isolated' ? 'selected' : ''}>逐倉</option><option value="split" ${t.mode === 'split' ? 'selected' : ''}>分倉</option></select></div>${field('動用保證金總額 (USDT)', 'f_mbal', t.mbal, 'number', 'min="0" step="any" placeholder="留空自動"')}${field('派網顯示的強平價', 'f_liq', t.liqPx, 'number', 'min="0" step="any"')}</div>
       <p class="muted" style="font-size:12px">全倉填帳戶可動用餘額（留空用日誌的帳戶淨值）；逐倉與分倉填該倉位自己的保證金。強平價有填會優先使用。</p></div>
       <div class="fs"><h4>費用 <button type="button" class="btn sm" data-act="feeest" style="float:right">依費率估算</button></h4><div class="row2">${field('開倉手續費 (USDT)', 'f_feeo', t.feeOpen ?? 0, 'number', 'min="0" step="any"')}${field('資金費 (USDT)', 'f_fund', t.funding ?? 0, 'number', 'step="any"')}</div><p class="muted" style="font-size:12px">資金費：付出填正數，收到填負數。平倉手續費填在各筆平倉紀錄裡。</p></div>
-      <div class="fs"><h4>錯誤標籤 <span class="muted" style="font-weight:400">（沒有就不選）</span></h4><div class="chips">${s.mistakes.map(x => `<label class="chip mis"><input type="checkbox" class="f_mis" value="${esc(x)}" ${t.mistakes.includes(x) ? 'checked' : ''}>${esc(x)}</label>`).join('')}</div></div>
-      <div class="fs"><h4>其他</h4><div class="row2">${field('平台', 'f_ex', t.exchange, 'text', 'list="dl_ex" maxlength="60"')}<div class="field"><label class="fl" for="f_tf">交易週期</label><select id="f_tf" style="width:100%"><option value="">未填</option>${TFS.map(x => `<option ${t.tf === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div></div>
-      ${field('圖表連結（TradingView 快照等）', 'f_url', t.chartUrl, 'text', 'placeholder="https://www.tradingview.com/x/..." maxlength="500" inputmode="url"')}
+      <div class="fs"><h4>其他</h4><div class="row3">${field('開倉時間', 'f_open', t.openAt, 'datetime-local')}${field('平台', 'f_ex', t.exchange, 'text', 'list="dl_ex" maxlength="60"')}<div class="field"><label class="fl" for="f_emo">交易時情緒</label><select id="f_emo" style="width:100%">${EMOTIONS.map(x => `<option ${t.emotion === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div></div>
+      <label class="fl">錯誤標籤 <span style="font-weight:400">（沒有就不選）</span></label><div class="chips">${s.mistakes.map(x => `<label class="chip mis"><input type="checkbox" class="f_mis" value="${esc(x)}" ${t.mistakes.includes(x) ? 'checked' : ''}>${esc(x)}</label>`).join('')}</div></div>
+      <div class="fs"><h4>圖表</h4>${field('圖表連結（TradingView 快照等）', 'f_url', t.chartUrl, 'text', 'placeholder="https://www.tradingview.com/x/..." maxlength="500" inputmode="url"')}
       <div class="field"><label class="fl">圖表截圖 <span class="muted" style="font-weight:400">· 只存在這台裝置，不會同步到雲端</span></label><button type="button" class="btn sm" data-act="pickshot">選擇圖片</button> <button type="button" class="btn sm danger" data-act="rmshot" id="rmshot" style="${FORM.shot ? '' : 'display:none'}">移除</button><div id="shotbox">${FORM.shot ? `<img class="shot" src="${FORM.shot}" alt="截圖">` : ''}</div></div></div></details>
   </div><div><div class="pv" id="pv"></div></div></div></div>
   <div class="df"><span id="ferr" class="neg" style="margin-right:auto;align-self:center"></span><button type="button" class="btn" data-act="close">取消</button><button type="submit" class="btn primary">${id ? '儲存變更' : '記錄交易'}</button></div></form>
   ${dl('dl_coin', [...COINS, ...S.trades.map(x => x.coin)])}${dl('dl_ex', [...s.exchanges, ...S.trades.map(x => x.exchange).filter(Boolean)])}<datalist id="dl_pct"><option value="25"><option value="50"><option value="75"><option value="100"></datalist></div>`);
   (t.closes || []).forEach(c => addCloseRow(c));
   (t.tps && t.tps.length ? t.tps : [{}]).forEach(x => addTpRow(x));
+  (t.sls && t.sls.length ? t.sls : [{}]).forEach(x => addSlRow(x));
   updatePV();
 }
 function addTpRow(c){
@@ -1019,6 +1033,7 @@ function addTpRow(c){
   <div><label class="fl">預期盈虧比</label><div class="tp_rr" style="padding:8px 0;font-weight:600">—</div></div>
   <button type="button" class="btn sm danger" data-act="rmtp" title="移除">✕</button>`;
   $('#tps').appendChild(el);
+  if (c.pct === undefined) evenSplit('#tps .trow', '.tp_pct');
 }
 function addCloseRow(c){
   c = c || {};
@@ -1039,13 +1054,37 @@ function readForm(){
   const ok = rows.filter(c => c.price > 0 && c.pct > 0 && c.pct <= 100 && c.at);
   const tpRows = $$('#tps .trow').map(r => ({price:num(r.querySelector('.tp_price').value), pct:num(r.querySelector('.tp_pct').value)}));
   const fTp = tpRows.filter(x => x.price != null), okTp = fTp.filter(x => x.price > 0 && x.pct > 0 && x.pct <= 100);
+  const slRows = $$('#sls .srow').map(r => ({price:num(r.querySelector('.sl_price').value), pct:num(r.querySelector('.sl_pct').value)}));
+  const fSl = slRows.filter(x => x.price != null), okSl = fSl.filter(x => x.price > 0 && x.pct > 0 && x.pct <= 100);
+  const strats = $$('.f_strat:checked').map(x => x.value).slice(0, 5);
   const t = {id:FORM.editId || uid(), coin:g('f_coin').trim().toUpperCase(), dir:rv('f_dir') || 'Long', lev:Math.round(num(g('f_lev')) || 0), notional:num(g('f_notional')),
-    strategy:g('f_strat'), htf:rv('f_htf'), ltf:rv('f_ltf'), coreOk:ck('f_core'), keyHit:ck('f_key'), sigOk:ck('f_sig'), followed:rv('f_fol'), exitReason:g('f_exr'),
-    mode:g('f_mode') || 'cross', mbal:num(g('f_mbal')), liqPx:num(g('f_liq')), actual:num(g('f_actual')), entry:num(g('f_entry')), exit:null, sl:num(g('f_sl')), tp:null, tps:okTp, _badTp:fTp.length - okTp.length,
+    strats, strategy:strats[0] || '', htf:rv('f_htf'), ltf:rv('f_ltf'), coreOk:ck('f_core'), keyHit:ck('f_key'), sigOk:ck('f_sig'), followed:rv('f_fol'), exitReason:g('f_exr'),
+    mode:g('f_mode') || 'cross', mbal:num(g('f_mbal')), liqPx:num(g('f_liq')), actual:num(g('f_actual')), entry:num(g('f_entry')), exit:null, sl:null, sls:okSl, _badSl:fSl.length - okSl.length, tp:null, tps:okTp, _badTp:fTp.length - okTp.length,
     feeOpen:num(g('f_feeo')) || 0, funding:num(g('f_fund')) || 0, openAt:g('f_open'), closeAt:null, closes:ok, _bad:rows.length - ok.length,
     exchange:g('f_ex').trim(), tf:g('f_tf'), emotion:g('f_emo'), rating:FORM.rating || 0, checks:FORM.checks || [], mistakes:$$('.f_mis:checked').map(x => x.value),
     notes:g('f_notes').trim(), review:g('f_rev').trim(), chartUrl:g('f_url').trim(), shot:FORM.shot};
-  deriveClose(t); deriveTp(t); return t;
+  deriveClose(t); deriveTp(t); deriveSl(t); return t;
+}
+function suggestSize(t, sc){
+  if (!(t.entry > 0) || t.sl == null || t.sl === t.entry) return null;
+  const s = S.settings, f = (sc && sc.grade) ? sc.size / 100 : 1, eq = Math.max(S.equity, 1), risk = eq * s.rules.maxRiskPct / 100 * f, dist = Math.abs(t.entry - t.sl) / t.entry;
+  return {risk, notional:risk / dist, factor:f};
+}
+function evenSplit(sel, pctSel){
+  const rows = $$(sel), n = rows.length; if (n < 2) return;
+  const each = Math.floor(10000 / n) / 100; let used = 0;
+  rows.forEach((r, i) => { const v = i === n - 1 ? +(100 - used).toFixed(2) : each; used += v; r.querySelector(pctSel).value = v; });
+}
+function addSlRow(c){
+  c = c || {};
+  const cur = $$('#sls .srow').reduce((a, r) => a + (num(r.querySelector('.sl_pct').value) || 0), 0);
+  const el = document.createElement('div'); el.className = 'trow srow';
+  el.innerHTML = `<div><label class="fl">止損價</label><input type="number" class="sl_price" step="any" min="0" value="${c.price ?? ''}"></div>
+  <div><label class="fl">平倉比例 %</label><input type="number" class="sl_pct" step="any" min="0" max="100" list="dl_pct" value="${c.pct ?? Math.max(0, +(100 - cur).toFixed(2))}"></div>
+  <div><label class="fl">距離進場價</label><div class="sl_dist" style="padding:8px 0;font-weight:600">—</div></div>
+  <button type="button" class="btn sm danger" data-act="rmsl" title="移除">✕</button>`;
+  $('#sls').appendChild(el);
+  if (c.pct === undefined) evenSplit('#sls .srow', '.sl_pct');
 }
 const tp100 = t => sum(t.closes.map(x => x.pct)) > 100.0001;
 function updatePV(){
@@ -1053,26 +1092,27 @@ function updatePV(){
   const t = readForm(), s = S.settings, cfg = s.score, ok = t.entry > 0 && t.notional > 0 && t.lev > 0, eq = Math.max(S.equity, 1);
   const cs = $('#clsum'); if (cs) { const tp = sum(t.closes.map(x => x.pct)); cs.textContent = t.closes.length ? `累計已平倉 ${fmt(tp, 1)}%，剩餘 ${fmt(Math.max(0, 100 - tp), 1)}%${tp > 100.0001 ? '（超過 100%）' : ''}` : '尚未平倉（持倉中）'; cs.className = tp100(t) ? 'neg' : 'muted'; }
   $$('#tps .trow').forEach(row => { const pr = num(row.querySelector('.tp_price').value), el = row.querySelector('.tp_rr'); el.textContent = (pr > 0 && t.sl != null && t.entry > 0 && t.sl !== t.entry) ? fmt(Math.abs(pr - t.entry) / Math.abs(t.entry - t.sl), 2) + 'R' : '—'; });
-  const tsm = $('#tpsum'); if (tsm) { const tpp = sum(t.tps.map(x => x.pct)); tsm.textContent = t.tps.length > 1 || tpp !== 100 && t.tps.length ? `TP 合計 ${fmt(tpp, 1)}% · 加權平均 TP ${price(t.tp)}` : ''; tsm.className = tpp > 100.0001 ? 'neg' : 'muted'; }
-  const st = s.strategies.find(x => x.name === t.strategy);
-  const planHTML = st ? `<div class="pvs"><h4>你的策略：${esc(st.name)}</h4><dl class="plan"><dt>市場結構</dt><dd>${esc(st.structure) || '—'}</dd><dt>進場條件</dt><dd>${esc(st.entry) || '—'}</dd><dt>停損</dt><dd>${esc(st.stop) || '—'}</dd><dt>目標</dt><dd>${esc(st.target) || '—'}</dd><dt>部位</dt><dd>${esc(st.size) || '—'}</dd></dl></div>`
-    : `<div class="pvs"><h4>你的策略</h4><p class="muted">還沒選策略。選一個，這裡會顯示你的一頁策略，進場時照著做。</p></div>`;
+  $$('#sls .srow').forEach(row => { const pr = num(row.querySelector('.sl_price').value), el = row.querySelector('.sl_dist'); el.textContent = (pr > 0 && t.entry > 0) ? fmt(Math.abs(pr - t.entry) / t.entry * 100, 2) + '%' : '—'; });
+  const tsm = $('#tpsum'); if (tsm) { const tpp = sum(t.tps.map(x => x.pct)); tsm.textContent = t.tps.length && (t.tps.length > 1 || tpp !== 100) ? `TP 合計 ${fmt(tpp, 1)}% · 加權平均 TP ${price(t.tp)}` : ''; tsm.className = tpp > 100.0001 ? 'neg' : 'muted'; }
+  const ssm = $('#slsum'); if (ssm) { const spp = sum(t.sls.map(x => x.pct)); ssm.textContent = t.sls.length && (t.sls.length > 1 || spp !== 100) ? `SL 合計 ${fmt(spp, 1)}% · 加權平均 SL ${price(t.sl)}${spp < 99.999 ? `（還有 ${fmt(100 - spp, 1)}% 倉位沒有止損，風險未計入）` : ''}` : ''; ssm.className = (spp > 100.0001 || spp < 99.999) && t.sls.length ? 'warn' : 'muted'; }
   const t2 = {...t, notional:t.notional > 0 ? t.notional : 1, lev:t.lev > 0 ? t.lev : 1}, c0 = t.entry > 0 ? calc(t2) : null, sc = c0 ? scoreOf(t, c0) : null;
+  const rb = $('#rrbox'); if (rb) rb.innerHTML = (c0 && c0.rr != null) ? `${fmt(c0.rr, 2)}R <span class="muted" style="font-size:12px;font-weight:400">風險 1 : 報酬 ${fmt(c0.rr, 2)}</span>` : '<span class="muted" style="font-size:13px;font-weight:400">填好進場、止盈、止損後自動算</span>';
+  const sel = t.strats.map(n => s.strategies.find(x => x.name === n)).filter(Boolean);
+  const planHTML = sel.length ? `<div class="pvs"><h4>你的策略${sel.length > 1 ? '（' + sel.length + ' 個）' : ''}</h4>${sel.map((st, i) => `<details class="pstrat" ${i === 0 ? 'open' : ''}><summary>${esc(st.name)}</summary><dl class="plan"><dt>市場結構</dt><dd>${esc(st.structure) || '—'}</dd><dt>進場條件</dt><dd>${esc(st.entry) || '—'}</dd><dt>停損</dt><dd>${esc(st.stop) || '—'}</dd><dt>目標</dt><dd>${esc(st.target) || '—'}</dd><dt>部位</dt><dd>${esc(st.size) || '—'}</dd></dl></details>`).join('')}</div>`
+    : `<div class="pvs"><h4>你的策略</h4><p class="muted">在左邊「開單邏輯」勾選這單用到的策略（可複選），這裡會顯示你的一頁策略。</p></div>`;
   let scoreHTML = '';
-  if (!sc || !sc.scored) scoreHTML = `<div class="pvs"><h4>進場前評分</h4><p class="muted">勾選左邊的結構與條件，這裡會顯示必備條件、分數、等級與建議部位。</p></div>`;
-  else {
+  if (sc && sc.scored) {
     const g = sc.gates, mark = (okv, label, extra) => `<div class="gate"><b class="${okv ? 'pos' : 'neg'}">${okv ? '✓' : '✗'}</b><span>${label}${extra ? ` <span class="muted">${extra}</span>` : ''}</span></div>`;
-    let sug = null;
-    if (sc.grade && t.entry > 0 && t.sl != null && t.sl !== t.entry) { const risk = eq * s.rules.maxRiskPct / 100 * sc.size / 100; sug = {risk, notional:risk / (Math.abs(t.entry - t.sl) / t.entry)}; }
     const verdict = !sc.gatesOk ? `<div class="alert bad"><div><b>⛔ 依你的策略，這筆不做</b>必備條件缺一項就不進入評分。</div></div>`
       : !sc.grade ? `<div class="alert warn"><div><b>⚠ 分數 ${sc.score} / ${sc.max}，低於最低等級</b>評分太差，不做。</div></div>`
       : `<div class="alert ok"><div><b>✅ 可進場 · ${esc(sc.grade)} 級 · ${sc.score} / ${sc.max} 分</b>建議 ${fmt(sc.size, 0)}% 部位${t.htf === 'range' && cfg.neutralCap ? `（大週期中性，最高到 ${esc(cfg.neutralCap)}）` : ''}</div></div>`;
-    scoreHTML = `<div class="pvs"><h4>進場前評分</h4>${verdict}
+    scoreHTML = `<div class="pvs"><h4>進場評分</h4>${verdict}
       ${mark(g.core, '核心進場條件全部符合')}${mark(g.htf, '大週期結構不與進場方向相反', t.htf ? '' : '（請選擇大週期結構）')}${mark(g.sl, '停損位置明確')}${mark(g.rr, `預期盈虧比 ≥ ${cfg.minRR}R`, c0 && c0.rr != null ? `（目前 ${fmt(c0.rr, 2)}R）` : '（請填止損與止盈）')}
-      <div class="pts">大週期 +${sc.pts.htf}　小週期 +${sc.pts.ltf}　關鍵區 +${sc.pts.key}　訊號 K +${sc.pts.sig}　盈虧比 +${sc.pts.rr}</div>
-      ${sug ? `<div class="sug">建議單筆風險 ≈ ${usd(sug.risk)}（${s.rules.maxRiskPct}% × ${fmt(sc.size, 0)}% 部位）<br>建議倉位價值 ≈ <b>$${fmt(sug.notional, 0)}</b> <button type="button" class="btn sm" data-act="applysize" data-v="${Math.round(sug.notional)}">套用</button></div>` : ''}</div>`;
+      <div class="pts">大週期 +${sc.pts.htf}　小週期 +${sc.pts.ltf}　關鍵區 +${sc.pts.key}　訊號 K +${sc.pts.sig}　盈虧比 +${sc.pts.rr}</div></div>`;
   }
-  let calcHTML = `<div class="pvs"><h4>即時試算</h4><p class="muted">輸入開倉價、倉位價值與槓桿後，這裡會計算風險與盈虧。</p></div>`;
+  const sg = suggestSize(t, sc && sc.scored ? sc : null);
+  const sugHTML = sg ? `<div class="pvs"><h4>建議倉位</h4><div class="sug" style="margin:0">依單筆風險上限 ${s.rules.maxRiskPct}%${sg.factor < 1 ? ' × ' + fmt(sg.factor * 100, 0) + '% 部位' : ''}，單筆風險約 ${usd(sg.risk)}<br>建議倉位價值 ≈ <b>$${fmt(sg.notional, 0)}</b> <button type="button" class="btn sm" data-act="applysize" data-v="${Math.round(sg.notional)}">套用</button>${t.notional > 0 ? '' : '<br><span class="muted">倉位價值留空，記錄時會自動採用這個數字。</span>'}</div></div>` : '';
+  let calcHTML = `<div class="pvs"><h4>即時試算</h4><p class="muted">填好進場點位、止損與倉位後，這裡會計算風險與盈虧。</p></div>`;
   if (ok) {
     const c = calc(t), v = violList(t, c, eq), warns = [];
     if (c.slWrong) warns.push(['bad', `止損價位置不合理（${t.dir === 'Long' ? '多單止損應低於開倉價' : '空單止損應高於開倉價'}）`]);
@@ -1088,19 +1128,22 @@ function updatePV(){
       ${c.net != null ? `<dt>費用合計</dt><dd>${usd(t.fees)}</dd>${t.actual != null ? `<dt>系統推算淨盈虧</dt><dd>${money(c.sysNet)}</dd><dt>與實際差額</dt><dd class="${sgn(c.diff)}">${money(c.diff)}</dd>` : ''}<dt>毛盈虧</dt><dd class="${sgn(c.gross)}">${money(c.gross)}</dd><dt>實際盈虧比 (R)</dt><dd class="${sgn(c.R)}">${c.R != null ? fmt(c.R, 2) + 'R' : '—'}</dd><dt>保證金報酬率</dt><dd class="${sgn(c.roi)}">${pct(c.roi)}</dd>` : ''}</dl>
       ${warns.length ? `<ul>${warns.map(w => `<li class="${w[0]}">${esc(w[1])}</li>`).join('')}</ul>` : ''}</div>`;
   }
-  pv.innerHTML = planHTML + scoreHTML + calcHTML;
+  pv.innerHTML = planHTML + calcHTML + sugHTML + scoreHTML;
 }
 async function submitForm(e){
   e.preventDefault();
   const t = readForm(), err = m => { $('#ferr').textContent = m; };
+  let autoSized = false;
   if (!t.coin) return err('請輸入幣種');
   if (!(t.lev >= 1)) return err('槓桿至少為 1');
-  if (!(t.notional > 0)) return err('請輸入倉位價值');
-  if (!(t.entry > 0)) return err('請輸入開倉價');
+  if (!(t.entry > 0)) return err('請輸入進場點位');
+  if (!(t.notional > 0)) { const sg = suggestSize(t, scoreOf(t, calc({...t, notional:1}))); if (!sg) return err('請填倉位價值；或填好進場點位與止損，讓系統依風險上限自動計算'); t.notional = Math.round(sg.notional); if (!(t.notional > 0)) return err('自動計算的倉位太小，請手動填倉位價值'); autoSized = true; }
   if (!t.openAt) return err('請選擇開倉時間');
   if (t._badTp) return err('TP 有欄位未填完整：需要 TP 價與平倉比例（0–100%）');
   if (sum(t.tps.map(x => x.pct)) > 100.0001) return err('TP 的比例合計不能超過 100%');
   if (t.tps.some(x => t.dir === 'Long' ? x.price <= t.entry : x.price >= t.entry)) return err('TP 價位置不合理：多單要高於開倉價，空單要低於開倉價');
+  if (t._badSl) return err('止損有欄位未填完整：需要止損價與平倉比例（0–100%）');
+  if (sum(t.sls.map(x => x.pct)) > 100.0001) return err('止損的比例合計不能超過 100%');
   if (t._bad) return err('平倉紀錄有欄位未填完整：需要平倉價、比例（0–100%）與時間');
   if (tp100(t)) return err('累計平倉比例不能超過 100%');
   if (t.closes.some(c => c.at < t.openAt)) return err('平倉時間不能早於開倉時間');
@@ -1109,7 +1152,7 @@ async function submitForm(e){
   const n = norm(t); if (!n) return err('資料格式有誤，請檢查欄位');
   const i = S.trades.findIndex(x => x.id === n.id); if (i >= 0) S.trades[i] = n; else S.trades.push(n);
   await persist(() => IDB.put(n));
-  recompute(); closeModal(); render(); toast(old ? '已儲存變更' : '已記錄交易');
+  recompute(); closeModal(); render(); toast(autoSized ? '已記錄，倉位依風險上限自動計算為 $' + fmt(n.notional, 0) : (old ? '已儲存變更' : '已記錄交易'));
 }
 function resizeShot(file){
   return new Promise((res, rej) => {
@@ -1131,11 +1174,12 @@ function openDetail(id){
     <div><span>保證金模式</span><b>${MODES[t.mode] || '全倉'}</b></div><div><span>強平價${t.liqPx > 0 ? '（派網）' : '（估算）'} / 距離</span><b>${price(d.liq)}${d.liqDist != null ? ' / ' + fmt(d.liqDist * 100, 1) + '%' : ''}</b></div>
     <div><span>風險金額</span><b>${d.risk != null ? usd(d.risk) + ' (' + fmt(d.risk / d.eq * 100, 2) + '%)' : '未設定'}</b></div>${t.actual != null && d.sysNet != null ? '<div><span>系統推算 / 差額</span><b>' + money(d.sysNet) + ' / ' + money(d.diff) + '</b></div>' : ''}
     <div><span>預期盈虧比</span><b>${d.rr != null ? fmt(d.rr, 2) : '—'}</b></div>
-    <div><span>平台 / 策略</span><b>${esc(t.exchange) || '—'} / ${esc(t.strategy) || '—'}</b></div><div><span>週期 / 情緒</span><b>${esc(t.tf) || '—'} / ${esc(t.emotion) || '—'}</b></div>
+    <div><span>平台 / 策略</span><b>${esc(t.exchange) || '—'} / ${esc(t.strats.join('、')) || '—'}</b></div><div><span>週期 / 情緒</span><b>${esc(t.tf) || '—'} / ${esc(t.emotion) || '—'}</b></div>
     <div><span>開倉時間</span><b>${fmtDT(t.openAt)}</b></div><div><span>平倉時間</span><b>${fmtDT(t.closeAt)}</b></div></div>
   ${t.exit != null ? `<div class="alert ${d.compliant ? 'info' : 'bad'}"><div><b>${d.compliant ? '這筆交易符合紀律' : '這筆交易有違規'}</b>${why.length ? '：' + esc(why.join('、')) : ''}</div></div>` : ''}
   ${(d.sc.scored || t.followed || t.exitReason) ? `<div class="fs"><h4>策略評分與執行</h4><div class="kv"><div><span>評分 / 等級</span><b>${d.sc.scored ? d.sc.score + ' / ' + d.sc.max + '　' + (d.sc.grade || '不做') : '未評分'}</b></div><div><span>大週期 / 小週期</span><b>${HTF[t.htf] || '—'} / ${HTF[t.ltf] || '—'}</b></div><div><span>是否照計畫</span><b class="${t.followed === 'no' ? 'neg' : t.followed === 'yes' ? 'pos' : ''}">${t.followed === 'yes' ? '照計畫' : t.followed === 'no' ? '沒照計畫' : '未填'}</b></div><div><span>出場原因</span><b>${esc(t.exitReason) || '—'}</b></div></div>${d.sc.scored && !d.sc.gatesOk ? `<div class="alert bad"><div><b>必備條件沒有全過</b>${[!d.sc.gates.core ? '核心進場條件' : '', !d.sc.gates.htf ? '大週期結構' : '', !d.sc.gates.sl ? '停損位置' : '', !d.sc.gates.rr ? '預期盈虧比' : ''].filter(Boolean).join('、')}</div></div>` : ''}</div>` : ''}
   ${t.chartUrl ? `<div class="fs"><h4>圖表連結</h4><a href="${esc(t.chartUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);word-break:break-all">${esc(t.chartUrl)}</a></div>` : ''}
+  ${t.sls.length > 1 ? `<div class="fs"><h4>止損計畫</h4>${t.sls.map((x, i) => `<div class="list-item" style="cursor:default"><span>SL${i + 1} · ${price(x.price)}</span><span>${fmt(x.pct, 1)}% 平倉 · 距離 ${fmt(Math.abs(x.price - t.entry) / t.entry * 100, 2)}%</span></div>`).join('')}</div>` : ''}
   ${t.tps.length ? `<div class="fs"><h4>止盈計畫</h4>${t.tps.map((x, i) => `<div class="list-item" style="cursor:default"><span>TP${i + 1} · ${price(x.price)}</span><span>${fmt(x.pct, 1)}% 平倉${t.sl != null && t.sl !== t.entry ? ' · ' + fmt(Math.abs(x.price - t.entry) / Math.abs(t.entry - t.sl), 2) + 'R' : ''}</span></div>`).join('')}</div>` : ''}
   ${t.closes.length ? `<div class="fs"><h4>平倉紀錄</h4>${t.closes.map(c => `<div class="list-item" style="cursor:default"><span>${fmtDT(c.at)} · ${price(c.price)}</span><span>${fmt(c.pct, 1)}% · 手續費 ${usd(c.fee)}</span></div>`).join('')}</div>` : ''}
   ${t.checks.length ? `<div class="fs"><h4>進場前檢查清單 ${d.chk != null ? `<span class="muted" style="font-weight:400">· 完成 ${pct(d.chk, 0)}</span>` : ''}</h4>${items.map(i => `<div class="chk" style="cursor:default"><span class="${t.checks.includes(i.id) ? 'pos' : 'neg'}">${t.checks.includes(i.id) ? '✓' : '✗'}</span><span>${esc(i.text)}</span></div>`).join('') || '<span class="muted">未設定清單</span>'}</div>` : ''}
@@ -1151,7 +1195,7 @@ function csvExport(){
   const tx = v => { const s = String(v ?? ''); return /^[=+\-@\t\r]/.test(s) ? "'" + s : s; };
   const r = (n, d = 4) => n == null ? '' : +n.toFixed(d);
   const rows = [...S.trades].sort((a, b) => a.openAt < b.openAt ? -1 : 1).map(t => { const d = S.D[t.id];
-    return [t.exit == null ? '持倉中' : '已平倉', tx(t.coin), t.dir, t.lev, t.notional, r(d.size, 6), t.entry, t.exit ?? '', t.sl ?? '', t.tp ?? '', t.feeOpen, t.feeClose, t.funding, t.fees, r(d.gross, 4), r(d.net, 4), r(d.roi, 4), r(d.R, 3), t.openAt, t.closeAt ?? '', tx(t.exchange), tx(t.strategy), t.tf, t.emotion, t.rating || '', tx(t.mistakes.join('|')), tx(d.viol.map(v => v.msg).join('|')), d.chk != null ? r(d.chk, 2) : '', tx(t.notes), tx(t.review), MODES[t.mode] || '全倉', r(d.liq, 6), tx(t.closes.map(c => c.price + 'x' + c.pct + '%').join('|')), tx(t.tps.map(x => x.price + 'x' + x.pct + '%').join('|')), r(d.sysNet, 4), t.actual ?? '', tx(t.chartUrl), d.sc.scored ? d.sc.score : '', d.sc.scored ? (d.sc.grade || '不做') : '', t.followed, tx(t.exitReason), HTF[t.htf] || '', HTF[t.ltf] || ''].map(q).join(','); });
+    return [t.exit == null ? '持倉中' : '已平倉', tx(t.coin), t.dir, t.lev, t.notional, r(d.size, 6), t.entry, t.exit ?? '', t.sl ?? '', t.tp ?? '', t.feeOpen, t.feeClose, t.funding, t.fees, r(d.gross, 4), r(d.net, 4), r(d.roi, 4), r(d.R, 3), t.openAt, t.closeAt ?? '', tx(t.exchange), tx(t.strats.join('|')), t.tf, t.emotion, t.rating || '', tx(t.mistakes.join('|')), tx(d.viol.map(v => v.msg).join('|')), d.chk != null ? r(d.chk, 2) : '', tx(t.notes), tx(t.review), MODES[t.mode] || '全倉', r(d.liq, 6), tx(t.closes.map(c => c.price + 'x' + c.pct + '%').join('|')), tx(t.tps.map(x => x.price + 'x' + x.pct + '%').join('|')), r(d.sysNet, 4), t.actual ?? '', tx(t.chartUrl), d.sc.scored ? d.sc.score : '', d.sc.scored ? (d.sc.grade || '不做') : '', t.followed, tx(t.exitReason), HTF[t.htf] || '', HTF[t.ltf] || ''].map(q).join(','); });
   download('\ufeff' + head.join(',') + '\r\n' + rows.join('\r\n'), `trades-${today()}.csv`, 'text/csv;charset=utf-8');
   toast('已匯出 CSV');
 }
@@ -1232,6 +1276,14 @@ function demoTrades(){
 
 /* ============ actions ============ */
 const ACT = {
+  addsl:() => { addSlRow(); updatePV(); },
+  rmsl:(el) => { el.closest('.srow').remove(); updatePV(); },
+  tpr:(el) => {
+    const t = readForm(); if (!(t.entry > 0) || t.sl == null || t.sl === t.entry) { toast('請先填進場點位與止損'); return; }
+    const r = +el.dataset.v, d = t.dir === 'Long' ? 1 : -1, px = +(t.entry + d * Math.abs(t.entry - t.sl) * r).toPrecision(6);
+    let row = $$('#tps .trow')[0]; if (!row) { addTpRow(); row = $$('#tps .trow')[0]; }
+    row.querySelector('.tp_price').value = px; updatePV();
+  },
   stratsel:(el, id) => { S.strat = id; render(); },
   stratnew:() => openStratForm(),
   stratedit:(el, id) => openStratForm(id),
