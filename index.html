@@ -80,7 +80,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 /* alerts */
 .alert{display:flex;gap:10px;align-items:flex-start;padding:11px 14px;border-radius:10px;margin-bottom:10px;font-size:13.5px}
 .alert.bad{background:var(--negbg);color:var(--neg)}.alert.warn{background:var(--warnbg);color:var(--warn)}.alert.info{background:var(--accent2);color:var(--accent)}
-.alert b{font-weight:700}
+.alert b{font-weight:700;margin-right:6px}
 /* table */
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel);box-shadow:var(--shadow)}
 table{width:100%;border-collapse:collapse;min-width:900px}
@@ -149,6 +149,39 @@ td small{display:block;color:var(--muted);font-size:12px}
 .kv div{background:var(--panel2);border-radius:10px;padding:10px 12px}.kv span{font-size:12px;color:var(--muted);display:block}.kv b{font-size:15px}
 .crow{display:grid;grid-template-columns:1.2fr .9fr 1.5fr 1fr auto;gap:8px;align-items:end;margin-bottom:8px}
 .trow{display:grid;grid-template-columns:1fr 1fr .8fr auto;gap:8px;align-items:end;margin-bottom:8px}
+.sp{padding:22px 24px}
+.sp-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:12px}
+.sp-h h2{font-size:24px;letter-spacing:-.3px}
+.sp-row{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:13px 0;border-top:1px solid var(--line2)}
+.sp-row span{color:var(--accent);font-weight:700}
+.sp-row p{font-size:16.5px;line-height:1.6;white-space:pre-wrap}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.pill{border:1px solid var(--line);background:var(--panel);padding:7px 15px;border-radius:99px;cursor:pointer;font-weight:600;color:var(--muted)}
+.pill.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0}
+.gcard{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.gcard b{font-size:24px;color:var(--accent);display:block;line-height:1.1}.gcard span{font-weight:600}.gcard small{display:block;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.steps div{background:var(--accent2);color:var(--accent);border-radius:10px;padding:10px 12px;font-weight:700;font-size:13.5px}
+.steps small{display:block;font-weight:500;color:var(--muted)}
+.seg.sm label{padding:7px 12px}
+.seg label:has(input[value=up]:checked),.seg label:has(input[value=yes]:checked){background:var(--pos)}
+.seg label:has(input[value=down]:checked),.seg label:has(input[value=no]:checked){background:var(--neg)}
+.alert.ok{background:var(--posbg);color:var(--pos)}
+details.adv{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin-bottom:16px;background:var(--panel2)}
+details.adv>summary{cursor:pointer;padding:12px 0;font-weight:700;font-size:13.5px;list-style:none}
+details.adv>summary::-webkit-details-marker{display:none}
+details.adv>summary::after{content:'＋';float:right;color:var(--muted)}
+details.adv[open]>summary::after{content:'－'}
+details.adv[open]{padding-bottom:6px}
+.pvs{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.pvs:last-child{border:0;margin:0;padding:0}
+dl.plan{display:grid;grid-template-columns:64px 1fr;gap:6px 10px;font-size:13px}dl.plan dt{color:var(--accent);font-weight:700}dl.plan dd{text-align:left;font-weight:400;white-space:pre-wrap}
+.gate{display:flex;gap:8px;padding:2px 0;font-size:13px}
+.pts{font-size:12.5px;color:var(--muted);margin:6px 0}
+.sug{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:8px}
+.arow{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr)) auto;gap:8px;align-items:end;margin-bottom:6px}
+.pv{max-height:88vh;overflow:auto}
 .note{white-space:pre-wrap;background:var(--panel2);border-radius:10px;padding:12px;margin-top:6px;font-size:13.5px}
 #toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:99;display:grid;gap:8px}
 #toast div{background:var(--text);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;box-shadow:var(--shadow);font-size:13.5px}
@@ -161,7 +194,7 @@ footer{margin-top:30px;color:var(--muted);font-size:12px;text-align:center}
   .app{grid-template-columns:1fr}.side{display:none}
   main{padding:18px 14px 100px}
   .g2,.g3,.g21,.fgrid{grid-template-columns:1fr}.kv{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .bottom{display:grid;grid-template-columns:repeat(7,1fr);position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);z-index:40;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+  .bottom{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;bottom:0;left:0;right:0;background:var(--panel);border-top:1px solid var(--line);z-index:40;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
   .bottom button{border:0;background:none;color:var(--muted);display:grid;justify-items:center;gap:2px;font-size:10.5px;padding:4px 0;cursor:pointer}
   .bottom button.on{color:var(--accent);font-weight:700}
   .top h1{font-size:20px}.hero-eq{font-size:32px}
@@ -170,6 +203,8 @@ footer{margin-top:30px;color:var(--muted);font-size:12px;text-align:center}
   .pv{position:static}
   .crow{grid-template-columns:1fr 1fr}.crow .btn{grid-column:span 2}
   .trow{grid-template-columns:1fr 1fr}.trow .btn{grid-column:span 2}
+  .sp-row{grid-template-columns:1fr;gap:4px}
+  .steps{grid-template-columns:1fr}
   .overlay{padding:0}.dlg{border-radius:0;min-height:100%}
 }
 @media print{.side,.bottom,.top-r,.btn,#toast{display:none!important}.app{display:block}.card,.tw{box-shadow:none}}
@@ -233,29 +268,31 @@ const ICON = {
   analytics:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   discipline:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
   calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  strategy:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>',
   grid:'<path d="M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18"/>',
   settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'
 };
 const svg = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20">${ICON[k]}</svg>`;
-const NAV = [['dashboard','總覽'],['trades','合約紀錄'],['analytics','績效分析'],['discipline','交易紀律'],['grid','網格'],['calendar','盈虧日曆'],['settings','設定']];
-const SUB = {dashboard:'帳戶表現與今日風控一覽', trades:'所有開倉與平倉紀錄', analytics:'從不同維度找出你的優勢與漏洞', discipline:'量化你的紀律，看見違規的代價', calendar:'逐日盈虧與週結', grid:'網格機器人獨立記帳，不計入合約績效', settings:'品牌、風控規則、清單與資料管理'};
+const NAV = [['strategy','策略'],['dashboard','總覽'],['trades','紀錄'],['analytics','分析'],['grid','網格'],['settings','設定']];
+const SUB = {strategy:'交易前先看這裡：你的策略、評分表與部位', dashboard:'帳戶表現與今日風控一覽', trades:'所有開倉與平倉紀錄', analytics:'驗證評分有沒有用，找出優勢與漏洞', grid:'網格機器人獨立記帳，不計入合約績效', settings:'品牌、風控、評分規則與資料管理'};
 
 /* ============ defaults & state ============ */
 const DEFAULTS = {
   brand:'TradeLedger Pro', trader:'', capital:1000, theme:'auto',
   rules:{maxRiskPct:2, maxDailyLoss:50, maxTradesPerDay:5, maxLeverage:20, requireSL:true},
   feeRate:{open:0, close:0}, mmr:0.5,
+  score:{wHtf:3, wLtf:1, wKey:1, wSig:1, minRR:1, rrTiers:[{min:3, pts:2}, {min:2, pts:1}, {min:1, pts:0}], grades:[{name:'A+', min:7, size:100}, {name:'A', min:6, size:70}, {name:'B+', min:5, size:50}], neutralCap:'B+'},
   checklist:[
     {id:'c1',text:'符合策略的進場條件'},{id:'c2',text:'已設定止損'},{id:'c3',text:'單筆風險在規則內'},
     {id:'c4',text:'預期盈虧比 ≥ 1.5'},{id:'c5',text:'已確認大週期方向'},{id:'c6',text:'情緒平穩，非追單或報復'}],
   mistakes:['追單 FOMO','未設止損','擴大或移動止損','槓桿過高','報復性交易','提前出場','過度交易','違反交易計畫'],
-  strategies:['突破','回踩','區間','趨勢跟隨','反轉'],
+  strategies:[{id:'s1', name:'多頭結構回檔做多', structure:'大週期為多頭結構（更高的高點、更高的低點）', entry:'回檔進入關鍵區，出現多方訊號 K，價格越過訊號 K 高點', stop:'最近的更高低點下方', target:'前一個高點或下一個關鍵區', size:'依停損距離與評分等級計算'}],
   exchanges:['Pionex (派網)','Binance','Bybit','OKX']
 };
 const EMOTIONS = ['冷靜','自信','猶豫','貪婪','恐懼','FOMO','報復','疲憊'];
 const TFS = ['1m','5m','15m','1h','4h','1D'];
 const COINS = ['BTC','ETH','SOL','BNB','XRP','DOGE','ADA','AVAX','LINK','SUI'];
-const S = {trades:[], grids:[], settings:null, D:{}, equity:0, view:'dashboard', range:'all', cal:new Date(), dim:'coin', limit:50, sort:'new',
+const S = {trades:[], grids:[], settings:null, D:{}, equity:0, view:'strategy', strat:null, anaTab:'score', onlyPlanned:true, range:'all', cal:new Date(), dim:'coin', limit:50, sort:'new',
   f:{q:'',status:'all',dir:'all',coin:'all',strategy:'all',date:''}};
 let charts = [], LATER = [], FORM = {shot:null, editId:null}, warned = false;
 
@@ -305,7 +342,7 @@ function norm(o){
   const t = {
     id:str(o.id || uid(), 40), coin:str(o.coin, 20).toUpperCase().trim(), dir:o.dir === 'Short' ? 'Short' : 'Long',
     lev:Math.max(1, Math.round(n(o.lev) || 1)), notional:n(o.notional), entry:n(o.entry), exit:n(o.exit), sl:n(o.sl), tp:n(o.tp),
-    mode:['isolated', 'split'].includes(o.mode) ? o.mode : 'cross', mbal:(n(o.mbal) > 0 ? n(o.mbal) : null), liqPx:(n(o.liqPx) > 0 ? n(o.liqPx) : null), actual:n(o.actual), fees:0, feeOpen:0, feeClose:0, funding:0, closes:[], tps:[], openAt:str(o.openAt, 16), closeAt:null, exchange:str(o.exchange, 60), strategy:str(o.strategy, 60), tf:str(o.tf, 10),
+    mode:['isolated', 'split'].includes(o.mode) ? o.mode : 'cross', mbal:(n(o.mbal) > 0 ? n(o.mbal) : null), liqPx:(n(o.liqPx) > 0 ? n(o.liqPx) : null), htf:['up', 'down', 'range'].includes(o.htf) ? o.htf : '', ltf:['up', 'down', 'range'].includes(o.ltf) ? o.ltf : '', coreOk:!!o.coreOk, keyHit:!!o.keyHit, sigOk:!!o.sigOk, followed:['yes', 'no'].includes(o.followed) ? o.followed : '', exitReason:str(o.exitReason, 30), actual:n(o.actual), fees:0, feeOpen:0, feeClose:0, funding:0, closes:[], tps:[], openAt:str(o.openAt, 16), closeAt:null, exchange:str(o.exchange, 60), strategy:str(o.strategy, 60), tf:str(o.tf, 10),
     emotion:str(o.emotion, 20), rating:Math.min(5, Math.max(0, Math.round(n(o.rating) || 0))),
     checks:Array.isArray(o.checks) ? o.checks.map(x => str(x, 40)) : [], mistakes:Array.isArray(o.mistakes) ? o.mistakes.map(x => str(x, 60)) : [],
     notes:str(o.notes), review:str(o.review), shot:(typeof o.shot === 'string' && o.shot.startsWith('data:image/') && o.shot.length <= 700000) ? o.shot : null, demo:!!o.demo, updatedAt:Math.max(0, n(o.updatedAt) || 0), chartUrl:(typeof o.chartUrl === 'string' && /^https?:\/\/\S+$/i.test(o.chartUrl.trim()) && o.chartUrl.trim().length <= 500) ? o.chartUrl.trim() : ''
@@ -351,9 +388,34 @@ function violList(t, c, eq){
   if (t.lev > r.maxLeverage) v.push({k:'lev', msg:`槓桿 ${t.lev}X 超過上限 ${r.maxLeverage}X`});
   if (r.requireSL && t.sl == null) v.push({k:'sl', msg:'未設定止損'});
   if (c.risk != null && eq > 0 && c.risk / eq * 100 > r.maxRiskPct) v.push({k:'risk', msg:`單筆風險 ${fmt(c.risk / eq * 100, 1)}% 超過 ${r.maxRiskPct}%`});
+  const sc = scoreOf(t, c);
+  if (sc.scored && sc.grade && sc.size < 100 && c.risk != null && eq > 0) { const allowed = eq * r.maxRiskPct / 100 * sc.size / 100; if (allowed > 0 && c.risk > allowed * 1.15) v.push({k:'size', msg:`倉位超過評分建議（${sc.grade} 級建議風險 $${fmt(allowed, 2)}）`}); }
   return v;
 }
-const VL = {lev:'槓桿超限', sl:'規則：未設止損', risk:'單筆風險超限'};
+const VL = {lev:'槓桿超限', sl:'規則：未設止損', risk:'單筆風險超限', size:'倉位超過評分建議'};
+const HTF = {up:'多頭', range:'中性', down:'空頭'};
+const EXIT_REASONS = ['達到目標', '觸及止損', '移動止損/保本', '提前主動出場', '結構改變', '時間到', '其他'];
+const maxScore = cfg => cfg.wHtf + cfg.wLtf + cfg.wKey + cfg.wSig + Math.max(0, ...cfg.rrTiers.map(x => x.pts));
+function scoreOf(t, c){
+  const cfg = S.settings.score, up = t.dir === 'Long';
+  const scored = !!(t.htf || t.ltf || t.coreOk || t.keyHit || t.sigOk);
+  const htfOk = t.htf === (up ? 'up' : 'down'), htfBad = t.htf === (up ? 'down' : 'up'), ltfOk = t.ltf === (up ? 'up' : 'down');
+  const rr = c ? c.rr : null;
+  const gates = {core:!!t.coreOk, sl:t.sl != null && !(c && c.slWrong), htf:!!t.htf && !htfBad, rr:rr != null && rr >= cfg.minRR};
+  const gatesOk = gates.core && gates.sl && gates.htf && gates.rr;
+  const tier = rr != null ? cfg.rrTiers.find(x => rr >= x.min) : null;
+  const pts = {htf:htfOk ? cfg.wHtf : 0, ltf:ltfOk ? cfg.wLtf : 0, key:t.keyHit ? cfg.wKey : 0, sig:t.sigOk ? cfg.wSig : 0, rr:tier ? tier.pts : 0};
+  const score = pts.htf + pts.ltf + pts.key + pts.sig + pts.rr;
+  let gi = cfg.grades.findIndex(g => score >= g.min);
+  if (gi >= 0 && t.htf === 'range') { const ci = cfg.grades.findIndex(g => g.name === cfg.neutralCap); if (ci >= 0 && gi < ci) gi = ci; }
+  const g = (gatesOk && gi >= 0) ? cfg.grades[gi] : null;
+  return {scored, gates, gatesOk, pts, score, max:maxScore(cfg), grade:g ? g.name : null, size:g ? g.size : 0};
+}
+function aggR(arr){
+  const withR = arr.filter(t => S.D[t.id] && S.D[t.id].R != null), n = withR.length, R = t => S.D[t.id].R;
+  const w = withR.filter(t => S.D[t.id].net > 0), l = withR.filter(t => S.D[t.id].net < 0);
+  return {n:arr.length, nR:n, wr:n ? w.length / n : null, avgW:w.length ? sum(w.map(R)) / w.length : null, avgL:l.length ? Math.abs(sum(l.map(R))) / l.length : null, exp:n ? sum(withR.map(R)) / n : null};
+}
 function recompute(){
   const cap = S.settings.capital;
   const cl = S.trades.filter(t => t.exit != null && t.closeAt).sort((a, b) => a.closeAt < b.closeAt ? -1 : a.closeAt > b.closeAt ? 1 : 0);
@@ -367,8 +429,9 @@ function recompute(){
     const eq = Math.max(cap + pre[lo], 1);
     const c = calc(t, eq);
     const viol = violList(t, c, eq);
-    const chk = items.length ? items.filter(i => t.checks.includes(i.id)).length / items.length : null;
-    S.D[t.id] = {...c, viol, chk, eq, compliant: viol.length === 0 && t.mistakes.length === 0};
+    const chk = (items.length && t.checks.length) ? items.filter(i => t.checks.includes(i.id)).length / items.length : null;
+    const sc = scoreOf(t, c), planBroken = t.followed === 'no' || (sc.scored && !sc.gatesOk);
+    S.D[t.id] = {...c, viol, chk, eq, sc, planBroken, compliant: viol.length === 0 && t.mistakes.length === 0 && !planBroken};
   });
 }
 function rangeFrom(){
@@ -539,7 +602,7 @@ function tradeRow(t){
   <td class="r num">${t.sl != null ? price(t.sl) : '<span class="warn">未設</span>'}<small>${t.tp != null ? 'TP ' + price(t.tp) : ''}</small></td>
   <td class="r num ${sgn(d.R)}">${d.R != null ? fmt(d.R, 2) + 'R' : '—'}</td>
   <td class="r num ${sgn(d.net != null ? d.net : d.partial)}"><b>${d.net != null ? money(d.net) : (d.closedPct > 0 ? money(d.partial) : '—')}</b><small>${d.roi != null ? pct(d.roi) + ' 保證金' + (t.actual != null ? ' · 實際' : '') : (d.closedPct > 0 ? '部分已實現' : '')}</small></td>
-  <td>${esc(t.strategy) || '<span class="muted">—</span>'}</td>
+  <td>${esc(t.strategy) || '<span class="muted">—</span>'}${d.sc.scored ? '<small><span class="tag ' + (d.sc.grade ? 'ok' : 'bad') + '">' + (d.sc.grade || '不做') + ' · ' + d.sc.score + ' 分</span></small>' : ''}</td>
   <td>${t.exit != null ? dis : '<span class="muted">—</span>'}</td>
   <td class="r" style="white-space:nowrap"><button class="btn sm" data-act="edit" data-id="${t.id}">編輯</button> <button class="btn sm danger" data-act="del" data-id="${t.id}">刪除</button></td></tr>`;
 }
@@ -564,7 +627,7 @@ function vTrades(){
     <span class="muted" id="tcount" style="margin-left:auto"></span>
     <button class="btn" data-act="csv">匯出 CSV</button>
   </div>
-  <div class="tw"><table><thead><tr><th>時間</th><th>幣種 / 方向</th><th class="r">倉位價值</th><th class="r">開倉 → 平倉</th><th class="r">止損 / 止盈</th><th class="r">實際 R</th><th class="r">淨盈虧</th><th>策略</th><th>紀律</th><th></th></tr></thead><tbody id="tbody"></tbody></table></div>
+  <div class="tw"><table><thead><tr><th>時間</th><th>幣種 / 方向</th><th class="r">倉位價值</th><th class="r">開倉 → 平倉</th><th class="r">止損 / 止盈</th><th class="r">實際 R</th><th class="r">淨盈虧</th><th>策略 / 評分</th><th>紀律</th><th></th></tr></thead><tbody id="tbody"></tbody></table></div>
   <div class="c" style="margin-top:14px"><button class="btn" id="more" data-act="more">載入更多</button></div>`;
 }
 
@@ -576,7 +639,50 @@ const DIMS = {
   hour:{n:'開倉時段', k:t => { const h = Math.floor(+t.openAt.slice(11, 13) / 3) * 3; return `${pad(h)}–${pad(h + 3)}時`; }},
   emotion:{n:'情緒', k:t => t.emotion || '未填'}, mode:{n:'保證金模式', k:t => MODES[t.mode] || '全倉'}, tf:{n:'週期', k:t => t.tf || '未填', ord:['1m','5m','15m','1h','4h','1D','未填']}
 };
+function vScore(){
+  const {list} = dataset(), cfg = S.settings.score;
+  if (!list.length) return `<div class="card">${empty('此區間還沒有已平倉的交易，累積 50～100 筆後再來驗證評分')}</div>`;
+  const broken = list.filter(t => S.D[t.id].planBroken), L = S.onlyPlanned ? list.filter(t => !S.D[t.id].planBroken) : list;
+  const keyOf = t => { const sc = S.D[t.id].sc; return !sc.scored ? '未評分' : (sc.grade || '不做'); };
+  const by = {}; L.forEach(t => { const k = keyOf(t); (by[k] = by[k] || []).push(t); });
+  const order = [...cfg.grades.map(g => g.name), '不做', '未評分'];
+  const fe = v => v == null ? '—' : (v > 0 ? '+' : '') + fmt(v, 2) + 'R';
+  const verdictFor = a => a.nR < 20 ? '<span class="tag">樣本少，暫當假設</span>' : a.exp > 0 ? '<span class="tag ok">優勢：保留，在風險規則內才可加重</span>' : '<span class="tag bad">劣勢：減小倉位或直接不做</span>';
+  const rows = order.filter(k => cfg.grades.some(g => g.name === k) || by[k]).map(k => { const a = aggR(by[k] || []);
+    return `<tr style="cursor:default"><td><b>${esc(k)}</b></td><td class="r">${a.n}</td><td class="r">${pct(a.wr, 0)}</td><td class="r pos">${a.avgW != null ? '+' + fmt(a.avgW, 2) + 'R' : '—'}</td><td class="r neg">${a.avgL != null ? '-' + fmt(a.avgL, 2) + 'R' : '—'}</td><td class="r ${sgn(a.exp)}"><b>${fe(a.exp)}</b></td><td>${a.nR ? verdictFor(a) : '<span class="muted">—</span>'}</td></tr>`; }).join('');
+  const gr = cfg.grades.map(g => ({name:g.name, ...aggR(by[g.name] || [])})).filter(x => x.nR >= 5);
+  let vd;
+  if (gr.length < 2) vd = `<div class="alert info"><div><b>還不能比較等級</b>每個等級至少要有 5 筆以上才能比較（建議 20 筆以上）。繼續累積紀錄。</div></div>`;
+  else { const top = gr[0], good = gr.slice(1).every(x => top.exp > x.exp);
+    vd = good ? `<div class="alert ok"><div><b>這套評分有區分力</b>${esc(top.name)} 的期望值（${fe(top.exp)}）高於其他等級。</div></div>` : `<div class="alert warn"><div><b>不如預期</b>${esc(top.name)} 的期望值（${fe(top.exp)}）沒有高於其他等級。調整評分項目或權重，再用新的紀錄驗證。</div></div>`; }
+  const lowTier = cfg.rrTiers.filter(x => x.pts > 0).sort((a, b) => a.min - b.min)[0];
+  const F = [['大週期結構與進場方向一致', t => S.D[t.id].sc.pts.htf > 0], ['小週期結構與進場方向一致', t => S.D[t.id].sc.pts.ltf > 0], ['價格在關鍵區出現反應', t => t.keyHit], ['訊號 K 品質明確', t => t.sigOk]];
+  if (lowTier) F.push([`預期盈虧比拿到分數（≥ ${lowTier.min}R）`, t => S.D[t.id].sc.pts.rr > 0]);
+  const scored = L.filter(t => S.D[t.id].sc.scored);
+  const frows = F.map(([name, fn]) => { const a = aggR(scored.filter(fn)), b = aggR(scored.filter(t => !fn(t))), d = (a.exp != null && b.exp != null) ? a.exp - b.exp : null;
+    return `<tr style="cursor:default"><td>${name}</td><td class="r">${a.n}</td><td class="r">${pct(a.wr, 0)}</td><td class="r ${sgn(a.exp)}">${fe(a.exp)}</td><td class="r">${b.n}</td><td class="r">${pct(b.wr, 0)}</td><td class="r ${sgn(b.exp)}">${fe(b.exp)}</td><td class="r ${sgn(d)}"><b>${fe(d)}</b></td></tr>`; }).join('');
+  const all = aggR(L), exps = L.map(t => S.D[t.id].rr).filter(x => x != null), expR = exps.length ? sum(exps) / exps.length : null, need = expR != null ? 1 / (1 + expR) : null;
+  const diag = [
+    {name:'實際賺 R 明顯低於預期', val:`預期 ${fmt(expR, 2)}R，實際平均賺 ${fmt(all.avgW, 2)}R`, ok:all.avgW != null && expR != null, hit:all.avgW != null && expR != null && all.avgW < expR * .7, why:'目標太遠，或提前出場', fix:'檢查目標位置與出場紀律'},
+    {name:'實際 R 接近預期，但勝率低', val:`勝率 ${pct(all.wr, 0)}，這個盈虧比至少需要 ${pct(need, 0)} 才打平`, ok:all.wr != null && need != null && all.avgW != null, hit:all.avgW != null && expR != null && all.avgW >= expR * .85 && all.wr != null && need != null && all.wr < need, why:'進場條件不夠精準', fix:'檢查評分各項的區分力'},
+    {name:'平均賠 R 大於 1R', val:`平均賠 ${fmt(all.avgL, 2)}R（容許 10% 費用誤差）`, ok:all.avgL != null, hit:all.avgL != null && all.avgL > 1.1, why:'沒守停損，或跳空、滑價', fix:'檢查執行，並確認跳空風險'}];
+  const drows = diag.map(x => `<tr style="cursor:default"><td>${x.name}</td><td>${x.val}</td><td>${!x.ok ? '<span class="muted">資料不足</span>' : x.hit ? '<span class="tag bad">注意</span>' : '<span class="tag ok">正常</span>'}</td><td>${x.hit ? x.why : '<span class="muted">—</span>'}</td><td>${x.hit ? x.fix : '<span class="muted">—</span>'}</td></tr>`).join('');
+  const n = list.length;
+  return `<div class="card mb"><h3>評分驗證 <small>${n} 筆已平倉 · 第一輪檢視建議 50～100 筆</small></h3><div class="bar"><i class="${n >= 50 ? 'ok' : ''}" style="width:${Math.min(100, n / 50 * 100)}%"></i></div>
+    <label class="chk" style="margin-top:8px"><input type="checkbox" data-s="onlyPlanned" ${S.onlyPlanned ? 'checked' : ''}><span>只看照計畫的交易（先剔除沒照計畫的交易，否則分不出是策略不好還是執行不好）${S.onlyPlanned && broken.length ? ` · 已排除 ${broken.length} 筆` : ''}</span></label></div>
+  ${vd}
+  <div class="card mb"><h3>依評分等級分組 <small>期望值 (R) = 勝率 × 平均賺 R − 敗率 × 平均賠 R</small></h3><div style="overflow-x:auto"><table style="min-width:720px"><thead><tr><th>等級</th><th class="r">筆數</th><th class="r">勝率</th><th class="r">平均賺 R</th><th class="r">平均賠 R</th><th class="r">期望值 (R)</th><th>判讀</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+  <div class="card mb"><h3>逐項檢查 <small>拿到某一項分數的交易，表現是否明顯較好</small></h3><div style="overflow-x:auto"><table style="min-width:760px"><thead><tr><th>評分項目</th><th class="r">有：筆數</th><th class="r">勝率</th><th class="r">期望值</th><th class="r">沒有：筆數</th><th class="r">勝率</th><th class="r">期望值</th><th class="r">差距</th></tr></thead><tbody>${scored.length ? frows : `<tr style="cursor:default"><td colspan="8">${empty('還沒有做過評分的已平倉交易')}</td></tr>`}</tbody></table></div></div>
+  <div class="card mb"><h3>預期 R 與實際 R 的差距</h3><div style="overflow-x:auto"><table style="min-width:760px"><thead><tr><th>觀察到的情況</th><th>目前數字</th><th>狀態</th><th>可能原因</th><th>調整方向</th></tr></thead><tbody>${drows}</tbody></table></div></div>
+  <div class="card"><h3>判讀規則與樣本限制</h3><div class="grid g2" style="gap:12px"><div><b>優勢狀態</b><p class="muted">保留，在風險規則內才可以加重。</p><b>劣勢狀態</b><p class="muted">減小倉位，或直接不做。</p></div><div><b>先剔除沒照計畫的交易</b><p class="muted">否則分不出是策略不好，還是執行不好。</p><b>樣本限制</b><p class="muted">分組後每組筆數少，結論先當暫時假設，持續累積。</p></div></div></div>`;
+}
 function vAnalytics(){
+  const tabs = [['score', '評分驗證'], ['groups', '分組績效'], ['discipline', '交易紀律'], ['calendar', '盈虧日曆']];
+  if (!tabs.some(x => x[0] === S.anaTab)) S.anaTab = 'score';
+  const body = {score:vScore, groups:vGroups, discipline:vDiscipline, calendar:vCalendar}[S.anaTab]();
+  return `<div class="seg mb" style="flex-wrap:wrap">${tabs.map(x => `<button class="${S.anaTab === x[0] ? 'on' : ''}" data-act="anatab" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>${body}`;
+}
+function vGroups(){
   const {list, base} = dataset(); if (!list.length) return `<div class="card">${empty('此區間沒有已平倉交易可供分析')}</div>`;
   const s = stats(list, base), dm = DIMS[S.dim];
   let rows = groupBy(list, dm.k, dm.ord && null);
@@ -610,18 +716,18 @@ function vDiscipline(){
   const {list} = dataset(), r = S.settings.rules, ts = todayStatus();
   const comp = list.filter(t => S.D[t.id].compliant), non = list.filter(t => !S.D[t.id].compliant);
   const sc = stats(comp, 0), sn = stats(non, 0);
-  const chks = list.map(t => S.D[t.id].chk).filter(x => x != null);
+  const fol = list.filter(t => t.followed), folYes = fol.filter(t => t.followed === 'yes').length;
   const rate = list.length ? comp.length / list.length : null;
   const mm = {};
-  list.forEach(t => { const d = S.D[t.id]; const tags = [...t.mistakes, ...d.viol.map(v => VL[v.k])]; new Set(tags).forEach(k => { const g = mm[k] || (mm[k] = {k, n:0, net:0}); g.n++; g.net += d.net; }); });
+  list.forEach(t => { const d = S.D[t.id]; const tags = [...t.mistakes, ...d.viol.map(v => VL[v.k]), ...(d.planBroken ? [t.followed === 'no' ? '沒照計畫' : '必備條件未全過'] : [])]; new Set(tags).forEach(k => { const g = mm[k] || (mm[k] = {k, n:0, net:0}); g.n++; g.net += d.net; }); });
   const mrows = Object.values(mm).sort((a, b) => a.net - b.net);
   const emo = groupBy(list, t => t.emotion || '未填');
   const meter = (label, val, max, text, invert) => { const p = max > 0 ? Math.min(1, Math.max(0, val / max)) : 0; return `<div class="meter"><div><span>${label}</span><b>${text}</b></div><div class="bar"><i class="${p >= 1 ? 'bad' : p >= .7 ? 'warn' : 'ok'}" style="width:${p * 100}%"></i></div></div>`; };
   const viols = list.filter(t => !S.D[t.id].compliant).slice(-6).reverse();
   later(() => { if (mrows.length) { const c = getC(); mk('ch_mis', {type:'bar', data:{labels:mrows.map(g => g.k), datasets:[{data:mrows.map(g => +g.net.toFixed(2)), backgroundColor:mrows.map(g => g.net >= 0 ? c.pos : c.neg), borderRadius:4}]}, options:{...baseOpts(v => '$' + fmt(v, 0)), indexAxis:'y', scales:{x:{ticks:{callback:v => '$' + fmt(v, 0)}}, y:{grid:{display:false}}}}}); } });
   return `<div class="grid g3 mb">
-    <div class="card"><h3>守紀律率</h3><div class="hero-eq ${rate == null ? '' : rate >= .8 ? 'pos' : rate >= .5 ? 'warn' : 'neg'}" style="font-size:36px">${pct(rate, 0)}</div><p class="muted">${comp.length} / ${list.length} 筆交易沒有任何違規或錯誤標籤</p></div>
-    <div class="card"><h3>清單平均完成度</h3><div class="hero-eq" style="font-size:36px">${chks.length ? pct(sum(chks) / chks.length, 0) : '—'}</div><p class="muted">進場前檢查清單的平均勾選比例</p></div>
+    <div class="card"><h3>守紀律率</h3><div class="hero-eq ${rate == null ? '' : rate >= .8 ? 'pos' : rate >= .5 ? 'warn' : 'neg'}" style="font-size:36px">${pct(rate, 0)}</div><p class="muted">${comp.length} / ${list.length} 筆交易沒有違規、錯誤標籤，且照計畫</p></div>
+    <div class="card"><h3>照計畫率</h3><div class="hero-eq ${!fol.length ? '' : folYes / fol.length >= .8 ? 'pos' : folYes / fol.length >= .5 ? 'warn' : 'neg'}" style="font-size:36px">${fol.length ? pct(folYes / fol.length, 0) : '—'}</div><p class="muted">${fol.length ? `${folYes} / ${fol.length} 筆你標示為「照計畫」` : '平倉後記得標示這筆有沒有照計畫'}</p></div>
     <div class="card"><h3>違規的代價</h3><div class="hero-eq ${sgn(sn.total)}" style="font-size:36px">${non.length ? money(sn.total) : '—'}</div><p class="muted">${non.length ? `違規交易 ${non.length} 筆；守紀律交易為 ${money(sc.total)}` : '目前沒有違規交易'}</p></div></div>
   <div class="grid g2 mb"><div class="card"><h3>今日風控</h3>
     ${meter('今日虧損 / 上限', Math.max(0, -ts.pnl), r.maxDailyLoss, `${usd(Math.max(0, -ts.pnl))} / $${fmt(r.maxDailyLoss, 0)}`)}
@@ -632,7 +738,7 @@ function vDiscipline(){
     <tr style="cursor:default"><td>有違規</td><td class="r">${sn.n}</td><td class="r">${pct(sn.winRate, 0)}</td><td class="r ${sgn(sn.exp)}">${money(sn.exp)}</td><td class="r ${sgn(sn.total)}">${money(sn.total)}</td></tr></tbody></table></div></div>
   <div class="grid g2 mb"><div class="card"><h3>錯誤與違規的盈虧影響</h3>${mrows.length ? '<div class="chart tall"><canvas id="ch_mis"></canvas></div>' : empty('沒有錯誤標籤或違規紀錄，保持下去')}</div>
     <div class="card"><h3>情緒與績效</h3>${emo.length ? `<table style="min-width:0"><thead><tr><th>情緒</th><th class="r">筆數</th><th class="r">勝率</th><th class="r">淨盈虧</th></tr></thead><tbody>${emo.map(g => `<tr style="cursor:default"><td>${esc(g.k)}</td><td class="r">${g.n}</td><td class="r">${pct(g.w / g.n, 0)}</td><td class="r ${sgn(g.net)}">${money(g.net)}</td></tr>`).join('')}</tbody></table>` : empty()}</div></div>
-  <div class="card"><h3>近期違規交易</h3>${viols.length ? viols.map(t => { const d = S.D[t.id]; return `<div class="list-item" data-act="view" data-id="${t.id}"><span><b>${esc(t.coin)}</b> <span class="muted">${fmtDT(t.closeAt)}</span><small class="neg" style="display:block">${esc([...t.mistakes, ...d.viol.map(v => v.msg)].join('、'))}</small></span><b class="num ${sgn(d.net)}">${money(d.net)}</b></div>`; }).join('') : empty('此區間沒有違規交易')}</div>`;
+  <div class="card"><h3>近期違規交易</h3>${viols.length ? viols.map(t => { const d = S.D[t.id]; return `<div class="list-item" data-act="view" data-id="${t.id}"><span><b>${esc(t.coin)}</b> <span class="muted">${fmtDT(t.closeAt)}</span><small class="neg" style="display:block">${esc([...t.mistakes, ...d.viol.map(v => v.msg), ...(d.planBroken ? [t.followed === 'no' ? '沒照計畫' : '必備條件未全過'] : [])].join('、'))}</small></span><b class="num ${sgn(d.net)}">${money(d.net)}</b></div>`; }).join('') : empty('此區間沒有違規交易')}</div>`;
 }
 
 function vCalendar(){
@@ -657,6 +763,21 @@ function vCalendar(){
     <span style="font-weight:400;font-size:13px">本月 <b class="${sgn(mp)}">${money(mp)}</b> · ${mn} 筆 · 獲利日 ${wd}/${days}</span></h3><div class="cal">${html}</div></div>`;
 }
 
+function scoreCfgHTML(){
+  const c = S.settings.score, fld = (label, path, val) => `<div class="field"><label class="fl">${label}</label><input type="number" data-set="${path}" value="${esc(val)}" min="0" step="any"></div>`;
+  const rows = (path, arr, cols) => arr.map((r, i) => `<div class="arow" style="--n:${cols.length}">${cols.map(([f, label, type, extra]) => `<div><label class="fl">${label}</label><input type="${type}" data-arr="${path}" data-i="${i}" data-f="${f}" value="${esc(r[f])}" ${extra || ''}></div>`).join('')}<button class="btn sm danger" data-act="arrrm" data-arr="${path}" data-i="${i}" title="移除">✕</button></div>`).join('');
+  return `<div class="card mb"><h3>評分與部位 <small>預設是課程範例，請用自己的紀錄驗證後再調整</small></h3>
+   <div class="grid g2"><div><label class="fl" style="font-weight:700">評分項目的分數</label>
+     <div class="row2">${fld('大週期結構一致', 'score.wHtf', c.wHtf)}${fld('小週期結構一致', 'score.wLtf', c.wLtf)}</div>
+     <div class="row2">${fld('價格在關鍵區反應', 'score.wKey', c.wKey)}${fld('訊號 K 品質明確', 'score.wSig', c.wSig)}</div>
+     ${fld('必備條件：預期盈虧比至少 (R)', 'score.minRR', c.minRR)}
+     <label class="fl" style="font-weight:700;margin-top:6px">預期盈虧比對應分數（擇一，不累加）<button class="btn sm" data-act="arradd" data-arr="score.rrTiers" style="float:right">＋</button></label>
+     ${rows('score.rrTiers', c.rrTiers, [['min', '預期 R 以上', 'number', 'min="0" step="any"'], ['pts', '分數', 'number', 'min="0" step="any"']])}</div>
+    <div><label class="fl" style="font-weight:700">等級與部位<button class="btn sm" data-act="arradd" data-arr="score.grades" style="float:right">＋</button></label>
+     ${rows('score.grades', c.grades, [['name', '等級', 'text', 'maxlength="10"'], ['min', '最低分', 'number', 'min="0" step="any"'], ['size', '部位 %', 'number', 'min="0" step="any"']])}
+     <div class="field" style="margin-top:8px"><label class="fl">大週期結構中性時，最高只到</label><select data-set="score.neutralCap" style="width:100%"><option value="">不限制</option>${c.grades.map(g => `<option value="${esc(g.name)}" ${c.neutralCap === g.name ? 'selected' : ''}>${esc(g.name)}</option>`).join('')}</select></div>
+     <p class="muted" style="font-size:12px">部位 % 是相對「單筆最大風險」的比例，100% = 標準部位。目前滿分 ${maxScore(c)} 分。改完後，所有舊交易會用新的分數重新計算。</p></div></div></div>`;
+}
 function chipEditor(key, title, hint){
   const items = S.settings[key];
   return `<div class="field"><label class="fl">${title}</label><div class="chips">${items.map((x, i) => `<span class="chip">${esc(key === 'checklist' ? x.text : x)}<span class="x" data-act="rm" data-k="${key}" data-i="${i}" title="移除">×</span></span>`).join('')}</div>
@@ -677,11 +798,70 @@ function vSettings(){
     ${fld('單筆最大風險 (% 淨值)', 'rules.maxRiskPct', r.maxRiskPct, 'number', 'min="0.1" step="0.1"')}${fld('單日最大虧損 (USDT)', 'rules.maxDailyLoss', r.maxDailyLoss, 'number', 'min="0" step="any"')}
     ${fld('單日最多開倉筆數', 'rules.maxTradesPerDay', r.maxTradesPerDay, 'number', 'min="1" step="1"')}${fld('最高槓桿 (X)', 'rules.maxLeverage', r.maxLeverage, 'number', 'min="1" step="1"')}
     <label class="chk"><input type="checkbox" data-set="rules.requireSL" ${r.requireSL ? 'checked' : ''}><span>每筆交易必須設定止損</span></label></div></div>
-  <div class="card mb"><h3>清單與標籤</h3><div class="grid g2"><div>${chipEditor('checklist', '進場前檢查清單', '例：已確認消息面')}${chipEditor('mistakes', '錯誤標籤', '例：沒等收線')}</div><div>${chipEditor('strategies', '策略', '例：假突破')}${chipEditor('exchanges', '交易平台', '例：Bitget')}</div></div></div>
+  ${scoreCfgHTML()}
+  <div class="card mb"><h3>標籤與平台 <small>策略請到「策略」頁管理</small></h3><div class="grid g2"><div>${chipEditor('mistakes', '錯誤標籤', '例：沒等收線')}</div><div>${chipEditor('exchanges', '交易平台', '例：Bitget')}</div></div></div>
   <div class="card"><h3>資料管理</h3><p class="muted" style="margin-bottom:12px">資料預設只存在這台裝置的瀏覽器中。登入雲端後，交易與設定會同步，但截圖永遠只存本機：換裝置請用 JSON 備份帶走（備份含截圖），或改貼圖表連結。</p>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="json">匯出完整備份 (JSON)</button><button class="btn" data-act="import">匯入備份</button><button class="btn" data-act="csv">匯出 CSV</button><button class="btn" data-act="demo">載入範例資料</button>${demoN ? `<button class="btn" data-act="rmdemo">移除範例資料 (${demoN})</button>` : ''}<button class="btn danger" data-act="wipe">清除全部資料</button></div></div>`;
 }
 function later(fn){ LATER.push(fn); }
+
+/* ============ strategy page ============ */
+function scoreRefHTML(){
+  const c = S.settings.score;
+  const rows = [['結構面', '大週期結構與進場方向一致（例如日線）', c.wHtf], ['結構面', '小週期結構與進場方向一致（例如 1 小時）', c.wLtf], ['訊號面', '價格在關鍵區出現反應', c.wKey], ['訊號面', '訊號 K 品質明確（實體、影線、收盤位置）', c.wSig]]
+    .map(r => `<tr style="cursor:default"><td>${r[0]}</td><td>${r[1]}</td><td class="r">${r[2]} 分</td></tr>`).join('');
+  const tiers = c.rrTiers.map((x, i) => `<tr style="cursor:default"><td>盈虧比面</td><td>${i === 0 ? `預期 ${x.min}R 以上` : `預期 ${x.min}R 到未滿 ${c.rrTiers[i - 1].min}R`}</td><td class="r">${x.pts} 分</td></tr>`).join('');
+  const gates = ['核心進場條件全部符合', '大週期結構不與進場方向相反', '停損位置明確', `預期盈虧比 ≥ ${c.minRR}R`];
+  const grades = c.grades.map(g => `<div class="gcard"><b>${esc(g.name)}</b><span>${g.min} 分以上</span><small>${g.size >= 100 ? '標準部位' : '約 ' + fmt(g.size / 10, 0) + ' 成部位'}</small></div>`).join('');
+  return `<div class="card mb"><h3>進場前三步 <button class="btn sm" data-act="nav" data-v="settings">調整評分</button></h3>
+  <div class="steps"><div>① 讀策略<small>是我的策略該做的單嗎？</small></div><div>② 過必備條件<small>缺一項就不做，不進入評分</small></div><div>③ 評分 → 等級 → 部位<small>評分太差不做</small></div></div>
+  <div class="grid g2"><div><b>必備條件（缺一項就不做）</b><ul style="margin:8px 0 0 18px;line-height:1.9">${gates.map(x => `<li>${x}</li>`).join('')}</ul></div>
+  <div style="overflow-x:auto"><b>評分表（滿分 ${maxScore(c)} 分）</b><table style="min-width:360px;margin-top:6px"><tbody>${rows}${tiers}</tbody></table><p class="muted" style="font-size:12px;margin-top:6px">盈虧比三列擇一計分，不累加。</p></div></div>
+  <div style="margin-top:12px"><b>等級與部位</b><div class="gcards">${grades}</div><p class="muted" style="font-size:12.5px">評分太差不做。大週期結構中性時，${c.neutralCap ? `最高只到 ${esc(c.neutralCap)}` : '等級不設上限'}。部位比例是示例，依自己的紀錄調整。</p></div></div>`;
+}
+function vStrategy(){
+  const L = S.settings.strategies;
+  if (!L.length) return `<div class="card hero-note"><h2>先寫下你的策略</h2><p>把策略濃縮成一頁：適用市場結構、進場條件、停損、目標、部位。之後每次交易都照這一頁做。</p><button class="btn primary" data-act="stratnew">新增第一個策略</button></div>`;
+  const cur = L.find(x => x.id === S.strat) || L[0]; S.strat = cur.id;
+  const rows = [['適用市場結構', cur.structure], ['進場條件', cur.entry], ['停損', cur.stop], ['目標', cur.target], ['部位', cur.size]]
+    .map(([k, v]) => `<div class="sp-row"><span>${k}</span><p>${v ? esc(v) : '<span class="muted">（還沒填，按「編輯」補上）</span>'}</p></div>`).join('');
+  const cl = dataset().all.filter(t => t.strategy === cur.name), a = aggR(cl), comp = cl.filter(t => S.D[t.id].compliant).length;
+  const tile = (l, v, cls) => `<div class="kpi"><span>${l}</span><b class="${cls || ''}">${v}</b></div>`;
+  return `<div class="pills">${L.map(x => `<button class="pill ${x.id === cur.id ? 'on' : ''}" data-act="stratsel" data-id="${x.id}">${esc(x.name)}</button>`).join('')}<button class="btn sm" data-act="stratnew">＋ 新增策略</button></div>
+  <div class="card sp mb"><div class="sp-h"><div><small class="muted">我的策略（一頁化）</small><h2>${esc(cur.name)}</h2></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="stratuse" data-id="${cur.id}">用這個策略開單</button><button class="btn" data-act="stratedit" data-id="${cur.id}">編輯</button><button class="btn danger" data-act="stratdel" data-id="${cur.id}">刪除</button></div></div>${rows}</div>
+  ${scoreRefHTML()}
+  <div class="card"><h3>這個策略的成績 <small>${esc(cur.name)}</small></h3>${cl.length ? `<div class="strip" style="grid-template-columns:repeat(4,minmax(0,1fr))">${tile('已平倉', cl.length + ' 筆')}${tile('勝率', pct(a.wr, 0))}${tile('期望值', a.exp != null ? (a.exp > 0 ? '+' : '') + fmt(a.exp, 2) + 'R' : '—', sgn(a.exp))}${tile('守紀律率', pct(comp / cl.length, 0))}</div>` : empty('這個策略還沒有已平倉的交易')}</div>`;
+}
+function openStratForm(id){
+  const x = id ? S.settings.strategies.find(s => s.id === id) : {name:'', structure:'', entry:'', stop:'', target:'', size:''};
+  if (!x) return;
+  FORM = {shot:null, editId:null, stratId:id || null};
+  const ta = (label, fid, val, ph) => `<div class="field"><label class="fl" for="${fid}">${label}</label><textarea id="${fid}" maxlength="400" rows="2" placeholder="${ph}">${esc(val)}</textarea></div>`;
+  openModal(`<div class="dlg" style="max-width:640px"><div class="dh"><h2>${id ? '編輯策略' : '新增策略'}</h2><button class="btn sm" data-act="close">關閉</button></div>
+  <form id="sf" novalidate><div class="db">
+    ${field('策略名稱', 's_name', x.name, 'text', 'maxlength="40" placeholder="例：多頭結構回檔做多"')}
+    ${ta('適用市場結構', 's_structure', x.structure, '多頭、空頭或中性結構中的哪一種')}
+    ${ta('進場條件', 's_entry', x.entry, '核心條件，符合才進場')}
+    ${ta('停損', 's_stop', x.stop, '想法失效的價格')}
+    ${ta('目標', 's_target', x.target, '下一個關鍵區')}
+    ${ta('部位', 's_size', x.size, '依停損距離與評分等級決定')}
+  </div><div class="df"><span id="serr" class="neg" style="margin-right:auto;align-self:center"></span><button type="button" class="btn" data-act="close">取消</button><button type="submit" class="btn primary">儲存</button></div></form></div>`);
+}
+async function submitStrat(e){
+  e.preventDefault();
+  const g = id => $('#' + id).value.trim(), L = S.settings.strategies, err = m => { $('#serr').textContent = m; }, name = g('s_name');
+  if (!name) return err('請輸入策略名稱');
+  if (L.some(x => x.name === name && x.id !== FORM.stratId)) return err('已經有同名的策略');
+  if (!FORM.stratId && L.length >= 20) return err('最多 20 個策略');
+  const rec = {id:FORM.stratId || uid(), name, structure:g('s_structure').slice(0, 400), entry:g('s_entry').slice(0, 400), stop:g('s_stop').slice(0, 400), target:g('s_target').slice(0, 400), size:g('s_size').slice(0, 400)};
+  const i = L.findIndex(x => x.id === rec.id);
+  if (i >= 0) {
+    const old = L[i].name; L[i] = rec;
+    if (old !== name && S.trades.some(t => t.strategy === old)) { S.trades = S.trades.map(t => t.strategy === old ? {...t, strategy:name, updatedAt:Date.now()} : t); await persist(() => IDB.putMany(S.trades.filter(t => t.strategy === name))); }
+  } else L.push(rec);
+  S.strat = rec.id; await saveSettings(); recompute(); closeModal(); render(); toast('策略已儲存');
+}
 
 /* ============ grid bots ============ */
 const MODES = {cross:'全倉', isolated:'逐倉', split:'分倉'};
@@ -787,43 +967,45 @@ async function submitGrid(e){
 /* ============ trade form ============ */
 function field(label, id, val, type = 'number', extra = ''){ return `<div class="field"><label class="fl" for="${id}">${label}</label><input type="${type}" id="${id}" value="${esc(val ?? '')}" ${extra}></div>`; }
 function openForm(id, preset){
-  const t = id ? S.trades.find(x => x.id === id) : (preset || {dir:'Long', lev:10, openAt:nowLocal(), checks:[], mistakes:[], rating:0, emotion:'冷靜', fees:0, mode:'cross', closes:[], tps:[], exchange:(S.settings.exchanges[0] || '')});
-  const s = S.settings; FORM = {shot:t.shot || null, editId:id || null};
+  const s = S.settings, cur = s.strategies.find(x => x.id === S.strat) || s.strategies[0];
+  const t = id ? S.trades.find(x => x.id === id) : (preset || {dir:'Long', lev:10, openAt:nowLocal(), checks:[], mistakes:[], rating:0, emotion:'冷靜', fees:0, mode:'cross', closes:[], tps:[], strategy:(cur ? cur.name : ''), htf:'', ltf:'', followed:'', exitReason:'', exchange:(s.exchanges[0] || '')});
+  if (!t) return;
+  FORM = {shot:t.shot || null, editId:id || null, rating:t.rating || 0, checks:t.checks || []};
+  const names = s.strategies.map(x => x.name); if (t.strategy && !names.includes(t.strategy)) names.push(t.strategy);
+  const rad = (name, val, label, now) => `<label><input type="radio" name="${name}" value="${val}" ${now === val ? 'checked' : ''}><span>${label}</span></label>`;
+  const ckb = (cid, label, on) => `<label class="chk"><input type="checkbox" id="${cid}" ${on ? 'checked' : ''}><span>${label}</span></label>`;
   const dl = (name, arr) => `<datalist id="${name}">${[...new Set(arr)].map(x => `<option value="${esc(x)}">`).join('')}</datalist>`;
   openModal(`<div class="dlg"><div class="dh"><h2>${id ? '編輯交易' : '新增交易'}</h2><button class="btn sm" data-act="close">關閉</button></div>
   <form id="tf" novalidate><div class="db"><div class="fgrid"><div>
-    <div class="fs"><h4>基本資料</h4>
-      <div class="row2"><div class="field"><label class="fl">方向</label><div class="seg"><label><input type="radio" name="f_dir" value="Long" ${t.dir === 'Long' ? 'checked' : ''}><span>多頭 Long</span></label><label><input type="radio" name="f_dir" value="Short" ${t.dir === 'Short' ? 'checked' : ''}><span>空頭 Short</span></label></div></div>
+    <div class="fs"><h4>① 進場前 <span class="muted" style="font-weight:400">· 先看右邊你的策略，再評分</span></h4>
+      <div class="field"><label class="fl" for="f_strat">策略</label><select id="f_strat" style="width:100%"><option value="">（不使用策略）</option>${names.map(n => `<option value="${esc(n)}" ${t.strategy === n ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></div>
+      <div class="row2"><div class="field"><label class="fl">方向</label><div class="seg">${rad('f_dir', 'Long', '多頭 Long', t.dir)}${rad('f_dir', 'Short', '空頭 Short', t.dir)}</div></div>
       ${field('幣種', 'f_coin', t.coin, 'text', 'list="dl_coin" placeholder="BTC" autocomplete="off" maxlength="20"')}</div>
-      <div class="row2">${field('槓桿 (X)', 'f_lev', t.lev, 'number', 'min="1" step="1"')}${field('倉位價值 (USDT)', 'f_notional', t.notional, 'number', 'min="0" step="any" placeholder="1000"')}</div>
-      <div class="row3"><div class="field"><label class="fl" for="f_mode">保證金模式</label><select id="f_mode" style="width:100%"><option value="cross" ${(t.mode || 'cross') === 'cross' ? 'selected' : ''}>全倉</option><option value="isolated" ${t.mode === 'isolated' ? 'selected' : ''}>逐倉</option><option value="split" ${t.mode === 'split' ? 'selected' : ''}>分倉</option></select></div>${field('動用保證金總額 (USDT)', 'f_mbal', t.mbal, 'number', 'min="0" step="any" placeholder="留空自動"')}${field('派網顯示的強平價（選填）', 'f_liq', t.liqPx, 'number', 'min="0" step="any"')}</div>
-      <p class="muted" style="font-size:12px;margin:-4px 0 10px">全倉：填帳戶可動用餘額，留空則用日誌的帳戶淨值；同時有多筆持倉請自行扣除其他倉位占用。逐倉與分倉：填該倉位自己的保證金（含追加），留空則用倉位價值 ÷ 槓桿。強平價有填會優先使用。</p>
-      <div class="row3">${field('平台', 'f_ex', t.exchange, 'text', 'list="dl_ex" maxlength="60"')}${field('策略', 'f_str', t.strategy, 'text', 'list="dl_str" maxlength="60"')}
-      <div class="field"><label class="fl" for="f_tf">交易週期</label><select id="f_tf" style="width:100%"><option value="">未填</option>${TFS.map(x => `<option ${t.tf === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div></div></div>
-    <div class="fs"><h4>價格與時間</h4>
-      <div class="row2">${field('開倉價', 'f_entry', t.entry, 'number', 'min="0" step="any"')}${field('止損價', 'f_sl', t.sl, 'number', 'min="0" step="any"')}</div>
-      <div class="row3">${field('開倉時間', 'f_open', t.openAt, 'datetime-local')}</div></div>
-    <div class="fs"><h4>止盈計畫 (TP) <span class="muted" style="font-weight:400">· 可設多個，比例＝到該價要平掉的倉位 %</span> <span style="float:right;white-space:nowrap"><button type="button" class="btn sm" data-act="tpeven">均分比例</button> <button type="button" class="btn sm" data-act="addtp">＋ 新增 TP</button></span></h4><div id="tps"></div><div id="tpsum" class="muted" style="font-size:12.5px"></div></div>
-    <div class="fs"><h4>平倉紀錄 <span class="muted" style="font-weight:400">· 可分批平倉，累計 100% 才算已平倉</span> <span style="float:right;white-space:nowrap"><button type="button" class="btn sm" data-act="tp2close">依 TP 帶入</button> <button type="button" class="btn sm" data-act="addclose">＋ 新增平倉</button></span></h4><div id="closes"></div><div id="clsum" class="muted" style="font-size:12.5px"></div></div>
-    <div class="fs"><h4>最終實際盈虧 <span class="muted" style="font-weight:400">· 選填，填派網顯示的最終數字</span></h4>
-      ${field('實際盈虧 (USDT)', 'f_actual', t.actual, 'number', 'step="any" placeholder="例：-12.34，留空則用系統推算"')}
-      <p class="muted" style="font-size:12px">有填就以這個數字為準（已含手續費與資金費）：實際盈虧比 (R)、保證金報酬率與所有統計都會跟著改，系統推算值與差額會保留在明細供對照。需要全部平倉後才會生效。</p></div>
-    <div class="fs"><h4>費用 <span class="muted" style="font-weight:400">· 開倉手續費與資金費；平倉手續費記在各筆平倉紀錄</span> <button type="button" class="btn sm" data-act="feeest" style="float:right">依費率估算</button></h4>
-      <div class="row2">${field('開倉手續費 (USDT)', 'f_feeo', t.feeOpen ?? 0, 'number', 'min="0" step="any"')}${field('資金費 (USDT)', 'f_fund', t.funding ?? 0, 'number', 'step="any"')}</div>
-      <p class="muted" style="font-size:12px">資金費：付出填正數，收到填負數。費率可在「設定」填入，供「依費率估算」使用。</p></div>
-    <div class="fs"><h4>進場前檢查清單</h4>${s.checklist.map(i => `<label class="chk"><input type="checkbox" class="f_chk" value="${i.id}" ${t.checks.includes(i.id) ? 'checked' : ''}><span>${esc(i.text)}</span></label>`).join('') || '<p class="muted">尚未設定清單，可至設定頁新增</p>'}</div>
-    <div class="fs"><h4>執行品質</h4>
-      <div class="row2"><div class="field"><label class="fl" for="f_emo">交易時情緒</label><select id="f_emo" style="width:100%">${EMOTIONS.map(x => `<option ${t.emotion === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
-      <div class="field"><label class="fl" for="f_rate">執行評分</label><select id="f_rate" style="width:100%"><option value="0">未評分</option>${[1, 2, 3, 4, 5].map(x => `<option value="${x}" ${t.rating === x ? 'selected' : ''}>${'★'.repeat(x)}${'☆'.repeat(5 - x)}</option>`).join('')}</select></div></div>
-      <label class="fl">錯誤標籤 <span style="font-weight:400">（沒有就不選）</span></label><div class="chips">${s.mistakes.map(x => `<label class="chip mis"><input type="checkbox" class="f_mis" value="${esc(x)}" ${t.mistakes.includes(x) ? 'checked' : ''}>${esc(x)}</label>`).join('')}</div></div>
-    <div class="fs"><h4>筆記</h4>
-      <div class="field"><label class="fl" for="f_notes">進場理由與計畫</label><textarea id="f_notes" maxlength="2000">${esc(t.notes)}</textarea></div>
-      <div class="field"><label class="fl" for="f_rev">復盤心得</label><textarea id="f_rev" maxlength="2000">${esc(t.review)}</textarea></div>
-      ${field('圖表連結（TradingView 快照等，選填）', 'f_url', t.chartUrl, 'text', 'placeholder="https://www.tradingview.com/x/..." maxlength="500" inputmode="url"')}
-      <div class="field"><label class="fl">圖表截圖 <span class="muted" style="font-weight:400">· 只存在這台裝置，不會同步到雲端</span></label><button type="button" class="btn sm" data-act="pickshot">選擇圖片</button> <button type="button" class="btn sm danger" data-act="rmshot" id="rmshot" style="${FORM.shot ? '' : 'display:none'}">移除</button><div id="shotbox">${FORM.shot ? `<img class="shot" src="${FORM.shot}" alt="截圖">` : ''}</div></div></div>
+      <div class="row3">${field('開倉價', 'f_entry', t.entry, 'number', 'min="0" step="any"')}${field('止損價', 'f_sl', t.sl, 'number', 'min="0" step="any"')}${field('開倉時間', 'f_open', t.openAt, 'datetime-local')}</div>
+      <div class="field"><label class="fl">止盈價 (TP) <button type="button" class="btn sm" data-act="addtp" style="float:right;margin-top:-4px">＋ 分批止盈</button></label><div id="tps"></div><div id="tpsum" class="muted" style="font-size:12.5px"></div></div>
+      <div class="row2">${field('槓桿 (X)', 'f_lev', t.lev, 'number', 'min="1" step="1"')}${field('倉位價值 (USDT)', 'f_notional', t.notional, 'number', 'min="0" step="any" placeholder="看右邊的建議"')}</div>
+      <div class="row2"><div class="field"><label class="fl">大週期結構（例如日線）</label><div class="seg sm">${rad('f_htf', 'up', '多頭', t.htf)}${rad('f_htf', 'range', '中性', t.htf)}${rad('f_htf', 'down', '空頭', t.htf)}</div></div>
+      <div class="field"><label class="fl">小週期結構（例如 1 小時）</label><div class="seg sm">${rad('f_ltf', 'up', '多頭', t.ltf)}${rad('f_ltf', 'range', '中性', t.ltf)}${rad('f_ltf', 'down', '空頭', t.ltf)}</div></div></div>
+      ${ckb('f_core', '核心進場條件全部符合（照你的策略）', t.coreOk)}${ckb('f_key', '價格在關鍵區出現反應', t.keyHit)}${ckb('f_sig', '訊號 K 品質明確（實體、影線、收盤位置）', t.sigOk)}
+      <div class="row2" style="margin-top:8px"><div class="field"><label class="fl" for="f_emo">交易時情緒</label><select id="f_emo" style="width:100%">${EMOTIONS.map(x => `<option ${t.emotion === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div></div>
+      <div class="field"><label class="fl" for="f_notes">進場理由（選填）</label><textarea id="f_notes" maxlength="2000" rows="2">${esc(t.notes)}</textarea></div></div>
+    <details class="adv" ${id ? 'open' : ''}><summary>② 出場後再填（平倉、實際盈虧、有沒有照計畫）</summary>
+      <div class="fs"><h4>平倉 <span class="muted" style="font-weight:400">· 可分批，累計 100% 才算結束</span> <span style="float:right;white-space:nowrap"><button type="button" class="btn sm" data-act="tp2close">依 TP 帶入</button> <button type="button" class="btn sm" data-act="addclose">＋ 新增平倉</button></span></h4><div id="closes"></div><div id="clsum" class="muted" style="font-size:12.5px"></div></div>
+      ${field('實際盈虧 (USDT，選填)', 'f_actual', t.actual, 'number', 'step="any" placeholder="派網顯示的最終數字（已含費用），留空則系統推算"')}
+      <div class="row2"><div class="field"><label class="fl">這筆有照計畫嗎？</label><div class="seg sm">${rad('f_fol', 'yes', '照計畫', t.followed)}${rad('f_fol', 'no', '沒照計畫', t.followed)}</div></div>
+      <div class="field"><label class="fl" for="f_exr">出場原因</label><select id="f_exr" style="width:100%"><option value="">未填</option>${EXIT_REASONS.map(x => `<option ${t.exitReason === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div></div>
+      <div class="field"><label class="fl" for="f_rev">復盤備註（當時的市場狀況、學到什麼）</label><textarea id="f_rev" maxlength="2000" rows="2">${esc(t.review)}</textarea></div></details>
+    <details class="adv"><summary>進階選填（保證金、費用、錯誤標籤、圖表）</summary>
+      <div class="fs"><h4>保證金與強平</h4><div class="row3"><div class="field"><label class="fl" for="f_mode">保證金模式</label><select id="f_mode" style="width:100%"><option value="cross" ${(t.mode || 'cross') === 'cross' ? 'selected' : ''}>全倉</option><option value="isolated" ${t.mode === 'isolated' ? 'selected' : ''}>逐倉</option><option value="split" ${t.mode === 'split' ? 'selected' : ''}>分倉</option></select></div>${field('動用保證金總額 (USDT)', 'f_mbal', t.mbal, 'number', 'min="0" step="any" placeholder="留空自動"')}${field('派網顯示的強平價', 'f_liq', t.liqPx, 'number', 'min="0" step="any"')}</div>
+      <p class="muted" style="font-size:12px">全倉填帳戶可動用餘額（留空用日誌的帳戶淨值）；逐倉與分倉填該倉位自己的保證金。強平價有填會優先使用。</p></div>
+      <div class="fs"><h4>費用 <button type="button" class="btn sm" data-act="feeest" style="float:right">依費率估算</button></h4><div class="row2">${field('開倉手續費 (USDT)', 'f_feeo', t.feeOpen ?? 0, 'number', 'min="0" step="any"')}${field('資金費 (USDT)', 'f_fund', t.funding ?? 0, 'number', 'step="any"')}</div><p class="muted" style="font-size:12px">資金費：付出填正數，收到填負數。平倉手續費填在各筆平倉紀錄裡。</p></div>
+      <div class="fs"><h4>錯誤標籤 <span class="muted" style="font-weight:400">（沒有就不選）</span></h4><div class="chips">${s.mistakes.map(x => `<label class="chip mis"><input type="checkbox" class="f_mis" value="${esc(x)}" ${t.mistakes.includes(x) ? 'checked' : ''}>${esc(x)}</label>`).join('')}</div></div>
+      <div class="fs"><h4>其他</h4><div class="row2">${field('平台', 'f_ex', t.exchange, 'text', 'list="dl_ex" maxlength="60"')}<div class="field"><label class="fl" for="f_tf">交易週期</label><select id="f_tf" style="width:100%"><option value="">未填</option>${TFS.map(x => `<option ${t.tf === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div></div>
+      ${field('圖表連結（TradingView 快照等）', 'f_url', t.chartUrl, 'text', 'placeholder="https://www.tradingview.com/x/..." maxlength="500" inputmode="url"')}
+      <div class="field"><label class="fl">圖表截圖 <span class="muted" style="font-weight:400">· 只存在這台裝置，不會同步到雲端</span></label><button type="button" class="btn sm" data-act="pickshot">選擇圖片</button> <button type="button" class="btn sm danger" data-act="rmshot" id="rmshot" style="${FORM.shot ? '' : 'display:none'}">移除</button><div id="shotbox">${FORM.shot ? `<img class="shot" src="${FORM.shot}" alt="截圖">` : ''}</div></div></div></details>
   </div><div><div class="pv" id="pv"></div></div></div></div>
   <div class="df"><span id="ferr" class="neg" style="margin-right:auto;align-self:center"></span><button type="button" class="btn" data-act="close">取消</button><button type="submit" class="btn primary">${id ? '儲存變更' : '記錄交易'}</button></div></form>
-  ${dl('dl_coin', [...COINS, ...S.trades.map(x => x.coin)])}${dl('dl_ex', [...s.exchanges, ...S.trades.map(x => x.exchange).filter(Boolean)])}${dl('dl_str', [...s.strategies, ...S.trades.map(x => x.strategy).filter(Boolean)])}<datalist id="dl_pct"><option value="25"><option value="50"><option value="75"><option value="100"></datalist></div>`);
+  ${dl('dl_coin', [...COINS, ...S.trades.map(x => x.coin)])}${dl('dl_ex', [...s.exchanges, ...S.trades.map(x => x.exchange).filter(Boolean)])}<datalist id="dl_pct"><option value="25"><option value="50"><option value="75"><option value="100"></datalist></div>`);
   (t.closes || []).forEach(c => addCloseRow(c));
   (t.tps && t.tps.length ? t.tps : [{}]).forEach(x => addTpRow(x));
   updatePV();
@@ -850,40 +1032,63 @@ function addCloseRow(c){
   $('#closes').appendChild(el);
 }
 function readForm(){
-  const g = id => $('#' + id).value;
+  const g = id => { const e = $('#' + id); return e ? e.value : ''; };
+  const rv = n => { const e = $('input[name=' + n + ']:checked'); return e ? e.value : ''; };
+  const ck = id => { const e = $('#' + id); return !!(e && e.checked); };
   const rows = $$('#closes .crow').map(r => ({price:num(r.querySelector('.cl_price').value), pct:num(r.querySelector('.cl_pct').value), at:r.querySelector('.cl_at').value, fee:num(r.querySelector('.cl_fee').value) || 0}));
   const ok = rows.filter(c => c.price > 0 && c.pct > 0 && c.pct <= 100 && c.at);
   const tpRows = $$('#tps .trow').map(r => ({price:num(r.querySelector('.tp_price').value), pct:num(r.querySelector('.tp_pct').value)}));
   const fTp = tpRows.filter(x => x.price != null), okTp = fTp.filter(x => x.price > 0 && x.pct > 0 && x.pct <= 100);
-  const t = {id:FORM.editId || uid(), coin:g('f_coin').trim().toUpperCase(), dir:$('input[name=f_dir]:checked').value, lev:Math.round(num(g('f_lev')) || 0), notional:num(g('f_notional')),
-    mode:g('f_mode'), mbal:num(g('f_mbal')), liqPx:num(g('f_liq')), actual:num(g('f_actual')), entry:num(g('f_entry')), exit:null, sl:num(g('f_sl')), tp:null, tps:okTp, _badTp:fTp.length - okTp.length,
+  const t = {id:FORM.editId || uid(), coin:g('f_coin').trim().toUpperCase(), dir:rv('f_dir') || 'Long', lev:Math.round(num(g('f_lev')) || 0), notional:num(g('f_notional')),
+    strategy:g('f_strat'), htf:rv('f_htf'), ltf:rv('f_ltf'), coreOk:ck('f_core'), keyHit:ck('f_key'), sigOk:ck('f_sig'), followed:rv('f_fol'), exitReason:g('f_exr'),
+    mode:g('f_mode') || 'cross', mbal:num(g('f_mbal')), liqPx:num(g('f_liq')), actual:num(g('f_actual')), entry:num(g('f_entry')), exit:null, sl:num(g('f_sl')), tp:null, tps:okTp, _badTp:fTp.length - okTp.length,
     feeOpen:num(g('f_feeo')) || 0, funding:num(g('f_fund')) || 0, openAt:g('f_open'), closeAt:null, closes:ok, _bad:rows.length - ok.length,
-    exchange:g('f_ex').trim(), strategy:g('f_str').trim(), tf:g('f_tf'), emotion:g('f_emo'), rating:+g('f_rate'), checks:$$('.f_chk:checked').map(x => x.value), mistakes:$$('.f_mis:checked').map(x => x.value),
+    exchange:g('f_ex').trim(), tf:g('f_tf'), emotion:g('f_emo'), rating:FORM.rating || 0, checks:FORM.checks || [], mistakes:$$('.f_mis:checked').map(x => x.value),
     notes:g('f_notes').trim(), review:g('f_rev').trim(), chartUrl:g('f_url').trim(), shot:FORM.shot};
   deriveClose(t); deriveTp(t); return t;
 }
 const tp100 = t => sum(t.closes.map(x => x.pct)) > 100.0001;
 function updatePV(){
   const pv = $('#pv'); if (!pv) return;
-  const t = readForm(), ok = t.entry > 0 && t.notional > 0 && t.lev > 0;
+  const t = readForm(), s = S.settings, cfg = s.score, ok = t.entry > 0 && t.notional > 0 && t.lev > 0, eq = Math.max(S.equity, 1);
   const cs = $('#clsum'); if (cs) { const tp = sum(t.closes.map(x => x.pct)); cs.textContent = t.closes.length ? `累計已平倉 ${fmt(tp, 1)}%，剩餘 ${fmt(Math.max(0, 100 - tp), 1)}%${tp > 100.0001 ? '（超過 100%）' : ''}` : '尚未平倉（持倉中）'; cs.className = tp100(t) ? 'neg' : 'muted'; }
   $$('#tps .trow').forEach(row => { const pr = num(row.querySelector('.tp_price').value), el = row.querySelector('.tp_rr'); el.textContent = (pr > 0 && t.sl != null && t.entry > 0 && t.sl !== t.entry) ? fmt(Math.abs(pr - t.entry) / Math.abs(t.entry - t.sl), 2) + 'R' : '—'; });
-  const tsm = $('#tpsum'); if (tsm) { const tpp = sum(t.tps.map(x => x.pct)); tsm.textContent = t.tps.length ? `TP 合計 ${fmt(tpp, 1)}% · 加權平均 TP ${price(t.tp)}` : '尚未設定 TP'; tsm.className = tpp > 100.0001 ? 'neg' : 'muted'; }
-  if (!ok) { pv.innerHTML = '<h4>即時試算</h4><p class="muted">輸入開倉價、倉位價值與槓桿後，這裡會即時計算風險與盈虧。</p>'; return; }
-  const c = calc(t), eq = Math.max(S.equity, 1), v = violList(t, c, eq), warns = [];
-  if (c.slWrong) warns.push(['bad', `止損價位置不合理（${t.dir === 'Long' ? '多單止損應低於開倉價' : '空單止損應高於開倉價'}）`]);
-  if (c.tpWrong) warns.push(['bad', `止盈價位置不合理`]);
-  if (t.sl != null && !c.slWrong && c.liq != null && (t.dir === 'Long' ? t.sl <= c.liq : t.sl >= c.liq)) warns.push(['bad', '止損價比估算強平價更遠，會先被強平']);
-  v.forEach(x => warns.push(['bad', x.msg]));
-  if (c.rr != null && c.rr < 1.5) warns.push(['warn', `預期盈虧比僅 ${fmt(c.rr, 2)}，低於 1.5`]);
-  if (!FORM.editId) { const ts = todayStatus(); if (ts.pnl <= -S.settings.rules.maxDailyLoss) warns.push(['bad', '今日虧損已達上限，建議不要再開倉']); else if (ts.opened >= S.settings.rules.maxTradesPerDay) warns.push(['warn', `今日已開 ${ts.opened} 筆，達到筆數上限`]); }
-  if (!warns.length && t.sl != null) warns.push(['ok', '符合所有風控規則']);
-  const head = c.net != null ? `<div class="big ${sgn(c.net)}">${money(c.net)}</div>` : `<div class="big muted">持倉中</div>`;
-  pv.innerHTML = `<h4>${c.net != null ? '實際淨盈虧' : '即時試算'}</h4>${head}<dl>
-    <dt>合約數量</dt><dd>${fmt(c.size, 4)}</dd><dt>保證金</dt><dd>$${fmt(c.margin)}</dd><dt>${t.liqPx > 0 ? '強平價（派網）' : '估算強平價'}</dt><dd>${price(c.liq)}${c.liqDist != null ? ' (' + fmt(c.liqDist * 100, 1) + '%)' : ''}</dd>
-    <dt>止損風險</dt><dd>${c.risk != null ? usd(c.risk) + ' (' + fmt(c.risk / eq * 100, 2) + '%)' : '未設定'}</dd><dt>預期盈虧比</dt><dd>${c.rr != null ? fmt(c.rr, 2) : '—'}</dd>
-    ${c.net != null ? `<dt>費用合計</dt><dd>${usd(t.fees)}</dd>${t.actual != null ? `<dt>系統推算淨盈虧</dt><dd>${money(c.sysNet)}</dd><dt>與實際差額</dt><dd class="${sgn(c.diff)}">${money(c.diff)}</dd>` : ''}<dt>毛盈虧</dt><dd class="${sgn(c.gross)}">${money(c.gross)}</dd><dt>實際盈虧比 (R)</dt><dd class="${sgn(c.R)}">${c.R != null ? fmt(c.R, 2) + 'R' : '—'}</dd><dt>保證金報酬率</dt><dd class="${sgn(c.roi)}">${pct(c.roi)}</dd>` : ''}</dl>
-    ${warns.length ? `<ul>${warns.map(w => `<li class="${w[0]}">${esc(w[1])}</li>`).join('')}</ul>` : ''}`;
+  const tsm = $('#tpsum'); if (tsm) { const tpp = sum(t.tps.map(x => x.pct)); tsm.textContent = t.tps.length > 1 || tpp !== 100 && t.tps.length ? `TP 合計 ${fmt(tpp, 1)}% · 加權平均 TP ${price(t.tp)}` : ''; tsm.className = tpp > 100.0001 ? 'neg' : 'muted'; }
+  const st = s.strategies.find(x => x.name === t.strategy);
+  const planHTML = st ? `<div class="pvs"><h4>你的策略：${esc(st.name)}</h4><dl class="plan"><dt>市場結構</dt><dd>${esc(st.structure) || '—'}</dd><dt>進場條件</dt><dd>${esc(st.entry) || '—'}</dd><dt>停損</dt><dd>${esc(st.stop) || '—'}</dd><dt>目標</dt><dd>${esc(st.target) || '—'}</dd><dt>部位</dt><dd>${esc(st.size) || '—'}</dd></dl></div>`
+    : `<div class="pvs"><h4>你的策略</h4><p class="muted">還沒選策略。選一個，這裡會顯示你的一頁策略，進場時照著做。</p></div>`;
+  const t2 = {...t, notional:t.notional > 0 ? t.notional : 1, lev:t.lev > 0 ? t.lev : 1}, c0 = t.entry > 0 ? calc(t2) : null, sc = c0 ? scoreOf(t, c0) : null;
+  let scoreHTML = '';
+  if (!sc || !sc.scored) scoreHTML = `<div class="pvs"><h4>進場前評分</h4><p class="muted">勾選左邊的結構與條件，這裡會顯示必備條件、分數、等級與建議部位。</p></div>`;
+  else {
+    const g = sc.gates, mark = (okv, label, extra) => `<div class="gate"><b class="${okv ? 'pos' : 'neg'}">${okv ? '✓' : '✗'}</b><span>${label}${extra ? ` <span class="muted">${extra}</span>` : ''}</span></div>`;
+    let sug = null;
+    if (sc.grade && t.entry > 0 && t.sl != null && t.sl !== t.entry) { const risk = eq * s.rules.maxRiskPct / 100 * sc.size / 100; sug = {risk, notional:risk / (Math.abs(t.entry - t.sl) / t.entry)}; }
+    const verdict = !sc.gatesOk ? `<div class="alert bad"><div><b>⛔ 依你的策略，這筆不做</b>必備條件缺一項就不進入評分。</div></div>`
+      : !sc.grade ? `<div class="alert warn"><div><b>⚠ 分數 ${sc.score} / ${sc.max}，低於最低等級</b>評分太差，不做。</div></div>`
+      : `<div class="alert ok"><div><b>✅ 可進場 · ${esc(sc.grade)} 級 · ${sc.score} / ${sc.max} 分</b>建議 ${fmt(sc.size, 0)}% 部位${t.htf === 'range' && cfg.neutralCap ? `（大週期中性，最高到 ${esc(cfg.neutralCap)}）` : ''}</div></div>`;
+    scoreHTML = `<div class="pvs"><h4>進場前評分</h4>${verdict}
+      ${mark(g.core, '核心進場條件全部符合')}${mark(g.htf, '大週期結構不與進場方向相反', t.htf ? '' : '（請選擇大週期結構）')}${mark(g.sl, '停損位置明確')}${mark(g.rr, `預期盈虧比 ≥ ${cfg.minRR}R`, c0 && c0.rr != null ? `（目前 ${fmt(c0.rr, 2)}R）` : '（請填止損與止盈）')}
+      <div class="pts">大週期 +${sc.pts.htf}　小週期 +${sc.pts.ltf}　關鍵區 +${sc.pts.key}　訊號 K +${sc.pts.sig}　盈虧比 +${sc.pts.rr}</div>
+      ${sug ? `<div class="sug">建議單筆風險 ≈ ${usd(sug.risk)}（${s.rules.maxRiskPct}% × ${fmt(sc.size, 0)}% 部位）<br>建議倉位價值 ≈ <b>$${fmt(sug.notional, 0)}</b> <button type="button" class="btn sm" data-act="applysize" data-v="${Math.round(sug.notional)}">套用</button></div>` : ''}</div>`;
+  }
+  let calcHTML = `<div class="pvs"><h4>即時試算</h4><p class="muted">輸入開倉價、倉位價值與槓桿後，這裡會計算風險與盈虧。</p></div>`;
+  if (ok) {
+    const c = calc(t), v = violList(t, c, eq), warns = [];
+    if (c.slWrong) warns.push(['bad', `止損價位置不合理（${t.dir === 'Long' ? '多單止損應低於開倉價' : '空單止損應高於開倉價'}）`]);
+    if (c.tpWrong) warns.push(['bad', '止盈價位置不合理']);
+    if (t.sl != null && !c.slWrong && c.liq != null && (t.dir === 'Long' ? t.sl <= c.liq : t.sl >= c.liq)) warns.push(['bad', '止損價比估算強平價更遠，會先被強平']);
+    v.forEach(x => warns.push(['bad', x.msg]));
+    if (!FORM.editId) { const ts = todayStatus(); if (ts.pnl <= -s.rules.maxDailyLoss) warns.push(['bad', '今日虧損已達上限，建議不要再開倉']); else if (ts.opened >= s.rules.maxTradesPerDay) warns.push(['warn', `今日已開 ${ts.opened} 筆，達到筆數上限`]); }
+    if (!warns.length && t.sl != null) warns.push(['ok', '符合所有風控規則']);
+    const head = c.net != null ? `<div class="big ${sgn(c.net)}">${money(c.net)}</div>` : `<div class="big muted">持倉中</div>`;
+    calcHTML = `<div class="pvs"><h4>${c.net != null ? '實際淨盈虧' : '即時試算'}</h4>${head}<dl>
+      <dt>合約數量</dt><dd>${fmt(c.size, 4)}</dd><dt>保證金</dt><dd>$${fmt(c.margin)}</dd><dt>${t.liqPx > 0 ? '強平價（派網）' : '估算強平價'}</dt><dd>${price(c.liq)}${c.liqDist != null ? ' (' + fmt(c.liqDist * 100, 1) + '%)' : ''}</dd>
+      <dt>止損風險</dt><dd>${c.risk != null ? usd(c.risk) + ' (' + fmt(c.risk / eq * 100, 2) + '%)' : '未設定'}</dd><dt>預期盈虧比</dt><dd>${c.rr != null ? fmt(c.rr, 2) : '—'}</dd>
+      ${c.net != null ? `<dt>費用合計</dt><dd>${usd(t.fees)}</dd>${t.actual != null ? `<dt>系統推算淨盈虧</dt><dd>${money(c.sysNet)}</dd><dt>與實際差額</dt><dd class="${sgn(c.diff)}">${money(c.diff)}</dd>` : ''}<dt>毛盈虧</dt><dd class="${sgn(c.gross)}">${money(c.gross)}</dd><dt>實際盈虧比 (R)</dt><dd class="${sgn(c.R)}">${c.R != null ? fmt(c.R, 2) + 'R' : '—'}</dd><dt>保證金報酬率</dt><dd class="${sgn(c.roi)}">${pct(c.roi)}</dd>` : ''}</dl>
+      ${warns.length ? `<ul>${warns.map(w => `<li class="${w[0]}">${esc(w[1])}</li>`).join('')}</ul>` : ''}</div>`;
+  }
+  pv.innerHTML = planHTML + scoreHTML + calcHTML;
 }
 async function submitForm(e){
   e.preventDefault();
@@ -899,6 +1104,7 @@ async function submitForm(e){
   if (t._bad) return err('平倉紀錄有欄位未填完整：需要平倉價、比例（0–100%）與時間');
   if (tp100(t)) return err('累計平倉比例不能超過 100%');
   if (t.closes.some(c => c.at < t.openAt)) return err('平倉時間不能早於開倉時間');
+  if (!FORM.editId) { const sc0 = scoreOf(t, calc(t)); if (sc0.scored && !sc0.gatesOk && !(await confirmBox('必備條件沒有全過', '依你的策略，這筆交易不該進場。仍要記錄嗎？這筆會被標記為「沒照計畫」。', '仍要記錄', true))) return; }
   const old = S.trades.find(x => x.id === t.id); if (old && old.demo) t.demo = true; t.updatedAt = Date.now();
   const n = norm(t); if (!n) return err('資料格式有誤，請檢查欄位');
   const i = S.trades.findIndex(x => x.id === n.id); if (i >= 0) S.trades[i] = n; else S.trades.push(n);
@@ -915,7 +1121,7 @@ function resizeShot(file){
 
 /* ============ detail ============ */
 function openDetail(id){
-  const t = S.trades.find(x => x.id === id); if (!t) return; const d = S.D[t.id], items = S.settings.checklist;
+  const t = S.trades.find(x => x.id === id); if (!t) return; const d = S.D[t.id], items = S.settings.checklist, why = [...t.mistakes, ...d.viol.map(v => v.msg), ...(d.planBroken ? [t.followed === 'no' ? '沒照計畫' : '必備條件未全過'] : [])];
   openModal(`<div class="dlg"><div class="dh"><h2>${esc(t.coin)} <span class="tag ${t.dir === 'Long' ? 'long' : 'short'}">${t.dir === 'Long' ? '多' : '空'} ${t.lev}X</span> ${t.exit == null ? '<span class="tag open">持倉中</span>' : ''}</h2><button class="btn sm" data-act="close">關閉</button></div>
   <div class="db"><div class="kv">
     <div><span>淨盈虧</span><b class="${sgn(d.net)}">${d.net != null ? money(d.net) : '持倉中'}</b></div><div><span>實際盈虧比 (R)</span><b class="${sgn(d.R)}">${d.R != null ? fmt(d.R, 2) + 'R' : '—'}</b></div>
@@ -925,13 +1131,14 @@ function openDetail(id){
     <div><span>保證金模式</span><b>${MODES[t.mode] || '全倉'}</b></div><div><span>強平價${t.liqPx > 0 ? '（派網）' : '（估算）'} / 距離</span><b>${price(d.liq)}${d.liqDist != null ? ' / ' + fmt(d.liqDist * 100, 1) + '%' : ''}</b></div>
     <div><span>風險金額</span><b>${d.risk != null ? usd(d.risk) + ' (' + fmt(d.risk / d.eq * 100, 2) + '%)' : '未設定'}</b></div>${t.actual != null && d.sysNet != null ? '<div><span>系統推算 / 差額</span><b>' + money(d.sysNet) + ' / ' + money(d.diff) + '</b></div>' : ''}
     <div><span>預期盈虧比</span><b>${d.rr != null ? fmt(d.rr, 2) : '—'}</b></div>
-    <div><span>平台 / 策略</span><b>${esc(t.exchange) || '—'} / ${esc(t.strategy) || '—'}</b></div><div><span>週期 / 情緒 / 評分</span><b>${esc(t.tf) || '—'} / ${esc(t.emotion) || '—'} / ${t.rating ? '★'.repeat(t.rating) : '—'}</b></div>
+    <div><span>平台 / 策略</span><b>${esc(t.exchange) || '—'} / ${esc(t.strategy) || '—'}</b></div><div><span>週期 / 情緒</span><b>${esc(t.tf) || '—'} / ${esc(t.emotion) || '—'}</b></div>
     <div><span>開倉時間</span><b>${fmtDT(t.openAt)}</b></div><div><span>平倉時間</span><b>${fmtDT(t.closeAt)}</b></div></div>
-  ${t.exit != null ? `<div class="alert ${d.compliant ? 'info' : 'bad'}"><div><b>${d.compliant ? '這筆交易符合紀律' : '這筆交易有違規'}</b>${[...t.mistakes, ...d.viol.map(v => v.msg)].length ? '：' + esc([...t.mistakes, ...d.viol.map(v => v.msg)].join('、')) : ''}</div></div>` : ''}
+  ${t.exit != null ? `<div class="alert ${d.compliant ? 'info' : 'bad'}"><div><b>${d.compliant ? '這筆交易符合紀律' : '這筆交易有違規'}</b>${why.length ? '：' + esc(why.join('、')) : ''}</div></div>` : ''}
+  ${(d.sc.scored || t.followed || t.exitReason) ? `<div class="fs"><h4>策略評分與執行</h4><div class="kv"><div><span>評分 / 等級</span><b>${d.sc.scored ? d.sc.score + ' / ' + d.sc.max + '　' + (d.sc.grade || '不做') : '未評分'}</b></div><div><span>大週期 / 小週期</span><b>${HTF[t.htf] || '—'} / ${HTF[t.ltf] || '—'}</b></div><div><span>是否照計畫</span><b class="${t.followed === 'no' ? 'neg' : t.followed === 'yes' ? 'pos' : ''}">${t.followed === 'yes' ? '照計畫' : t.followed === 'no' ? '沒照計畫' : '未填'}</b></div><div><span>出場原因</span><b>${esc(t.exitReason) || '—'}</b></div></div>${d.sc.scored && !d.sc.gatesOk ? `<div class="alert bad"><div><b>必備條件沒有全過</b>${[!d.sc.gates.core ? '核心進場條件' : '', !d.sc.gates.htf ? '大週期結構' : '', !d.sc.gates.sl ? '停損位置' : '', !d.sc.gates.rr ? '預期盈虧比' : ''].filter(Boolean).join('、')}</div></div>` : ''}</div>` : ''}
   ${t.chartUrl ? `<div class="fs"><h4>圖表連結</h4><a href="${esc(t.chartUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);word-break:break-all">${esc(t.chartUrl)}</a></div>` : ''}
   ${t.tps.length ? `<div class="fs"><h4>止盈計畫</h4>${t.tps.map((x, i) => `<div class="list-item" style="cursor:default"><span>TP${i + 1} · ${price(x.price)}</span><span>${fmt(x.pct, 1)}% 平倉${t.sl != null && t.sl !== t.entry ? ' · ' + fmt(Math.abs(x.price - t.entry) / Math.abs(t.entry - t.sl), 2) + 'R' : ''}</span></div>`).join('')}</div>` : ''}
   ${t.closes.length ? `<div class="fs"><h4>平倉紀錄</h4>${t.closes.map(c => `<div class="list-item" style="cursor:default"><span>${fmtDT(c.at)} · ${price(c.price)}</span><span>${fmt(c.pct, 1)}% · 手續費 ${usd(c.fee)}</span></div>`).join('')}</div>` : ''}
-  <div class="fs"><h4>進場前檢查清單 ${d.chk != null ? `<span class="muted" style="font-weight:400">· 完成 ${pct(d.chk, 0)}</span>` : ''}</h4>${items.map(i => `<div class="chk" style="cursor:default"><span class="${t.checks.includes(i.id) ? 'pos' : 'neg'}">${t.checks.includes(i.id) ? '✓' : '✗'}</span><span>${esc(i.text)}</span></div>`).join('') || '<span class="muted">未設定清單</span>'}</div>
+  ${t.checks.length ? `<div class="fs"><h4>進場前檢查清單 ${d.chk != null ? `<span class="muted" style="font-weight:400">· 完成 ${pct(d.chk, 0)}</span>` : ''}</h4>${items.map(i => `<div class="chk" style="cursor:default"><span class="${t.checks.includes(i.id) ? 'pos' : 'neg'}">${t.checks.includes(i.id) ? '✓' : '✗'}</span><span>${esc(i.text)}</span></div>`).join('') || '<span class="muted">未設定清單</span>'}</div>` : ''}
   ${t.notes ? `<div class="fs"><h4>進場理由與計畫</h4><div class="note">${esc(t.notes)}</div></div>` : ''}${t.review ? `<div class="fs"><h4>復盤心得</h4><div class="note">${esc(t.review)}</div></div>` : ''}
   ${t.shot ? `<div class="fs"><h4>圖表截圖</h4><img class="shot" src="${t.shot}" data-act="img" alt="截圖"></div>` : ''}</div>
   <div class="df"><button class="btn danger" data-act="del" data-id="${t.id}">刪除</button><button class="btn" data-act="dup" data-id="${t.id}">複製為新交易</button><button class="btn primary" data-act="edit" data-id="${t.id}">${t.exit == null ? '編輯 / 平倉' : '編輯'}</button></div></div>`);
@@ -939,12 +1146,12 @@ function openDetail(id){
 
 /* ============ data actions ============ */
 function csvExport(){
-  const head = ['狀態','幣種','方向','槓桿','倉位價值','數量','開倉價','平倉價','止損','止盈','開倉手續費','平倉手續費','資金費','費用合計','毛盈虧','淨盈虧','保證金報酬率','R倍數','開倉時間','平倉時間','平台','策略','週期','情緒','評分','錯誤標籤','違規','清單完成率','進場計畫','復盤','保證金模式','強平價','平倉明細','TP計畫','系統推算淨盈虧','實際盈虧(手填)','圖表連結'];
+  const head = ['狀態','幣種','方向','槓桿','倉位價值','數量','開倉價','平倉價','止損','止盈','開倉手續費','平倉手續費','資金費','費用合計','毛盈虧','淨盈虧','保證金報酬率','R倍數','開倉時間','平倉時間','平台','策略','週期','情緒','評分','錯誤標籤','違規','清單完成率','進場計畫','復盤','保證金模式','強平價','平倉明細','TP計畫','系統推算淨盈虧','實際盈虧(手填)','圖表連結','評分','等級','照計畫','出場原因','大週期','小週期'];
   const q = v => { const s = String(v ?? ''); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   const tx = v => { const s = String(v ?? ''); return /^[=+\-@\t\r]/.test(s) ? "'" + s : s; };
   const r = (n, d = 4) => n == null ? '' : +n.toFixed(d);
   const rows = [...S.trades].sort((a, b) => a.openAt < b.openAt ? -1 : 1).map(t => { const d = S.D[t.id];
-    return [t.exit == null ? '持倉中' : '已平倉', tx(t.coin), t.dir, t.lev, t.notional, r(d.size, 6), t.entry, t.exit ?? '', t.sl ?? '', t.tp ?? '', t.feeOpen, t.feeClose, t.funding, t.fees, r(d.gross, 4), r(d.net, 4), r(d.roi, 4), r(d.R, 3), t.openAt, t.closeAt ?? '', tx(t.exchange), tx(t.strategy), t.tf, t.emotion, t.rating || '', tx(t.mistakes.join('|')), tx(d.viol.map(v => v.msg).join('|')), d.chk != null ? r(d.chk, 2) : '', tx(t.notes), tx(t.review), MODES[t.mode] || '全倉', r(d.liq, 6), tx(t.closes.map(c => c.price + 'x' + c.pct + '%').join('|')), tx(t.tps.map(x => x.price + 'x' + x.pct + '%').join('|')), r(d.sysNet, 4), t.actual ?? '', tx(t.chartUrl)].map(q).join(','); });
+    return [t.exit == null ? '持倉中' : '已平倉', tx(t.coin), t.dir, t.lev, t.notional, r(d.size, 6), t.entry, t.exit ?? '', t.sl ?? '', t.tp ?? '', t.feeOpen, t.feeClose, t.funding, t.fees, r(d.gross, 4), r(d.net, 4), r(d.roi, 4), r(d.R, 3), t.openAt, t.closeAt ?? '', tx(t.exchange), tx(t.strategy), t.tf, t.emotion, t.rating || '', tx(t.mistakes.join('|')), tx(d.viol.map(v => v.msg).join('|')), d.chk != null ? r(d.chk, 2) : '', tx(t.notes), tx(t.review), MODES[t.mode] || '全倉', r(d.liq, 6), tx(t.closes.map(c => c.price + 'x' + c.pct + '%').join('|')), tx(t.tps.map(x => x.price + 'x' + x.pct + '%').join('|')), r(d.sysNet, 4), t.actual ?? '', tx(t.chartUrl), d.sc.scored ? d.sc.score : '', d.sc.scored ? (d.sc.grade || '不做') : '', t.followed, tx(t.exitReason), HTF[t.htf] || '', HTF[t.ltf] || ''].map(q).join(','); });
   download('\ufeff' + head.join(',') + '\r\n' + rows.join('\r\n'), `trades-${today()}.csv`, 'text/csv;charset=utf-8');
   toast('已匯出 CSV');
 }
@@ -974,39 +1181,73 @@ function mergeSettings(o){
   s.rules = {maxRiskPct:pn(r.maxRiskPct, d.rules.maxRiskPct, 0, 100), maxDailyLoss:pn(r.maxDailyLoss, d.rules.maxDailyLoss), maxTradesPerDay:pn(r.maxTradesPerDay, d.rules.maxTradesPerDay, 0, 1000),
     maxLeverage:pn(r.maxLeverage, d.rules.maxLeverage, 1, 1000), requireSL:r.requireSL === undefined ? d.rules.requireSL : !!r.requireSL};
   const fr = o.feeRate || {}; s.feeRate = {open:pn(fr.open, 0, 0, 100), close:pn(fr.close, 0, 0, 100)}; s.mmr = pn(o.mmr, 0.5, 0, 50);
+  const sc = (o.score && typeof o.score === 'object') ? o.score : {}, ds = d.score;
+  const tiers = Array.isArray(sc.rrTiers) ? sc.rrTiers.map(x => ({min:pn(x && x.min, null, 0, 100), pts:pn(x && x.pts, null, 0, 100)})).filter(x => x.min != null && x.pts != null).slice(0, 10) : ds.rrTiers;
+  const grades = Array.isArray(sc.grades) ? sc.grades.map(x => ({name:String((x && x.name) ?? '').trim().slice(0, 10), min:pn(x && x.min, null, 0, 1000), size:pn(x && x.size, null, 0, 500)})).filter(x => x.name && x.min != null && x.size != null).slice(0, 10) : ds.grades;
+  const T = tiers.length ? tiers : ds.rrTiers, G = grades.length ? grades : ds.grades;
+  T.sort((a, b) => b.min - a.min); G.sort((a, b) => b.min - a.min);
+  const nc = sc.neutralCap === undefined ? ds.neutralCap : String(sc.neutralCap);
+  s.score = {wHtf:pn(sc.wHtf, ds.wHtf, 0, 100), wLtf:pn(sc.wLtf, ds.wLtf, 0, 100), wKey:pn(sc.wKey, ds.wKey, 0, 100), wSig:pn(sc.wSig, ds.wSig, 0, 100), minRR:pn(sc.minRR, ds.minRR, 0, 100), rrTiers:T, grades:G, neutralCap:G.some(g => g.name === nc) ? nc : ''};
   const strs = (a, dv) => Array.isArray(a) ? a.map(x => String(x ?? '').slice(0, 60)).filter(Boolean).slice(0, 50) : dv;
   s.checklist = Array.isArray(o.checklist) ? o.checklist.filter(x => x && x.id && x.text).map(x => ({id:String(x.id).slice(0, 40), text:String(x.text).slice(0, 60)})).slice(0, 50) : d.checklist;
-  s.mistakes = strs(o.mistakes, d.mistakes); s.strategies = strs(o.strategies, d.strategies); s.exchanges = strs(o.exchanges, d.exchanges);
+  s.mistakes = strs(o.mistakes, d.mistakes);
+  const txt = v => String(v ?? '').slice(0, 400);
+  s.strategies = Array.isArray(o.strategies) ? o.strategies.map(x => typeof x === 'string' ? {name:x} : x).filter(x => x && typeof x === 'object' && String(x.name ?? '').trim()).slice(0, 20)
+    .map(x => { const name = String(x.name).trim().slice(0, 40); return {id:String(x.id || ('s_' + name)).slice(0, 40), name, structure:txt(x.structure), entry:txt(x.entry), stop:txt(x.stop), target:txt(x.target), size:txt(x.size)}; }) : d.strategies;
+  s.exchanges = strs(o.exchanges, d.exchanges);
   return s;
 }
 function demoTrades(){
   let seed = 20260101; const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   const pick = a => a[Math.floor(rnd() * a.length)], P = x => +x.toPrecision(6);
   const coins = {BTC:68000, ETH:3400, SOL:165, BNB:590, XRP:.55, DOGE:.16}, cap = S.settings.capital, s = S.settings, out = [], start = Date.now() - 80 * 864e5;
-  for (let i = 0; i < 88; i++) {
-    const coin = pick(Object.keys(coins)), entry = P(coins[coin] * (.85 + rnd() * .3)), dir = rnd() < .55 ? 'Long' : 'Short', bad = rnd() < .22, d = dir === 'Long' ? 1 : -1;
-    const lev = bad && rnd() < .5 ? pick([30, 50]) : pick([3, 5, 10, 10, 15, 20]), slPct = .008 + rnd() * .02;
-    const risk = cap * (.008 + rnd() * .012) * (bad && rnd() < .4 ? 2 : 1);
+  const names = s.strategies.length ? s.strategies.map(x => x.name) : [''];
+  for (let i = 0; i < 90; i++) {
+    const coin = pick(Object.keys(coins)), entry = P(coins[coin] * (.85 + rnd() * .3)), dir = rnd() < .55 ? 'Long' : 'Short', bad = rnd() < .15, d = dir === 'Long' ? 1 : -1;
+    const up = dir === 'Long' ? 'up' : 'down', dn = dir === 'Long' ? 'down' : 'up', slPct = .008 + rnd() * .02;
+    let tr, sc, tries = 0;
+    do {
+      const rr = 1 + rnd() * 3, h = rnd(), htf = (bad && rnd() < .5) ? dn : (h < .72 ? up : (h < .9 ? 'range' : up));
+      tr = {coin, dir, lev:10, notional:1, entry, sl:P(entry * (1 - d * slPct)), tp:P(entry * (1 + d * slPct * rr)), htf, ltf:rnd() < .72 ? up : (rnd() < .5 ? 'range' : dn), coreOk:bad ? rnd() < .4 : rnd() < .95, keyHit:rnd() < .7, sigOk:rnd() < .65, rr};
+      sc = scoreOf(tr, calc(tr));
+    } while (!bad && !sc.grade && ++tries < 40);
+    const win = rnd() < (bad ? .3 : Math.min(.86, .18 + .065 * sc.score + (tr.keyHit ? .04 : 0) + (tr.sigOk ? .04 : 0)));
+    const lev = bad && rnd() < .5 ? pick([30, 50]) : pick([3, 5, 10, 10, 15, 20]);
+    const risk = cap * s.rules.maxRiskPct / 100 * (sc.grade ? sc.size / 100 : .6) * (bad && rnd() < .5 ? 1.8 : 1);
     const notional = Math.round(Math.min(risk / slPct, cap * lev * .9));
-    const rr = 1.2 + rnd() * 2.3, win = rnd() < (bad ? .3 : .57);
-    const R = win ? .6 + rnd() * (rr - .6) : -(.6 + rnd() * .5) - (bad && rnd() < .3 ? rnd() * 1.2 : 0);
-    const open = new Date(start + i * (80 / 88) * 864e5 + rnd() * 20 * 36e5), hold = .3 + rnd() * 30, close = new Date(open.getTime() + hold * 36e5);
+    const R = win ? tr.rr * (.5 + rnd() * .5) : -(.95 + rnd() * .12) - (bad && rnd() < .3 ? rnd() * 1.1 : 0);
+    const open = new Date(start + i * (80 / 90) * 864e5 + rnd() * 20 * 36e5), hold = .3 + rnd() * 30, close = new Date(open.getTime() + hold * 36e5);
     if (close > new Date()) continue;
-    out.push({id:uid(), demo:true, coin, dir, lev, notional, entry, sl:P(entry * (1 - d * slPct)), tp:P(entry * (1 + d * slPct * rr)), exit:P(entry * (1 + d * slPct * R)),
-      feeOpen:+(notional * .00055).toFixed(2), feeClose:+(notional * .00055).toFixed(2), funding:+(hold > 8 ? notional * .0001 * Math.floor(hold / 8) : 0).toFixed(2), openAt:toLocal(open), closeAt:toLocal(close), exchange:pick(s.exchanges), strategy:pick(s.strategies), tf:pick(['15m', '1h', '4h']),
-      emotion:bad ? pick(['FOMO', '貪婪', '恐懼', '報復', '疲憊']) : pick(['冷靜', '冷靜', '自信', '猶豫']), rating:bad ? 1 + Math.floor(rnd() * 2) : 3 + Math.floor(rnd() * 3),
-      checks:bad ? s.checklist.filter(() => rnd() < .5).map(x => x.id) : s.checklist.map(x => x.id), mistakes:bad ? [pick(s.mistakes)] : [],
-      notes:bad ? '情緒化進場，沒有等收線確認。' : '依計畫進場，止損放在結構低點下方，目標為前高。', review:bad ? '重點是等訊號出現再動手，不要追價。' : (win ? '執行到位，按計畫出場。' : '止損出場，單純的成本，不需自責。')});
+    const followed = (bad || !sc.gatesOk) ? 'no' : (rnd() < .93 ? 'yes' : 'no');
+    out.push({id:uid(), demo:true, coin, dir, lev, notional, entry, sl:tr.sl, tps:[{price:tr.tp, pct:100}], exit:P(entry * (1 + d * slPct * R)),
+      htf:tr.htf, ltf:tr.ltf, coreOk:tr.coreOk, keyHit:tr.keyHit, sigOk:tr.sigOk, followed, exitReason:win ? pick(['達到目標', '達到目標', '移動止損/保本', '提前主動出場']) : pick(['觸及止損', '觸及止損', '觸及止損', '結構改變', '提前主動出場']),
+      feeOpen:+(notional * .00055).toFixed(2), feeClose:+(notional * .00055).toFixed(2), funding:+(hold > 8 ? notional * .0001 * Math.floor(hold / 8) : 0).toFixed(2), openAt:toLocal(open), closeAt:toLocal(close), exchange:pick(s.exchanges), strategy:pick(names), tf:pick(['15m', '1h', '4h']),
+      emotion:bad ? pick(['FOMO', '貪婪', '恐懼', '報復', '疲憊']) : pick(['冷靜', '冷靜', '自信', '猶豫']), rating:0, checks:[], mistakes:bad ? [pick(s.mistakes)] : [],
+      notes:bad ? '情緒化進場，沒有等收線確認。' : '依策略進場，止損放在結構低點下方，目標為前高。', review:bad ? '重點是等訊號出現再動手，不要追價。' : (win ? '執行到位，按計畫出場。' : '止損出場，單純的成本，不需自責。')});
   }
-  [['ETH', 'Long'], ['SOL', 'Short']].forEach(([coin, dir]) => { const entry = P(coins[coin] * (.95 + rnd() * .1)), d = dir === 'Long' ? 1 : -1; out.push({id:uid(), demo:true, coin, dir, lev:10, notional:Math.round(cap * 2), entry, sl:P(entry * (1 - d * .015)), tp:P(entry * (1 + d * .04)), exit:null, fees:0, openAt:toLocal(new Date(Date.now() - rnd() * 20 * 36e5)), closeAt:null, exchange:s.exchanges[0], strategy:s.strategies[0], tf:'1h', emotion:'冷靜', rating:0, checks:s.checklist.map(x => x.id), mistakes:[], notes:'示範持倉', review:''}); });
+  [['ETH', 'Long'], ['SOL', 'Short']].forEach(([coin, dir]) => { const entry = P(coins[coin] * (.95 + rnd() * .1)), d = dir === 'Long' ? 1 : -1, u = dir === 'Long' ? 'up' : 'down';
+    out.push({id:uid(), demo:true, coin, dir, lev:10, notional:Math.round(cap * 2), entry, sl:P(entry * (1 - d * .015)), tps:[{price:P(entry * (1 + d * .04)), pct:100}], exit:null, fees:0, openAt:toLocal(new Date(Date.now() - rnd() * 20 * 36e5)), closeAt:null, exchange:s.exchanges[0], strategy:names[0], tf:'1h', htf:u, ltf:u, coreOk:true, keyHit:true, sigOk:true, followed:'', exitReason:'', emotion:'冷靜', rating:0, checks:[], mistakes:[], notes:'示範持倉', review:''}); });
   return out.map(norm).filter(Boolean);
 }
 
 /* ============ actions ============ */
 const ACT = {
+  stratsel:(el, id) => { S.strat = id; render(); },
+  stratnew:() => openStratForm(),
+  stratedit:(el, id) => openStratForm(id),
+  stratuse:(el, id) => { S.strat = id; openForm(); },
+  stratdel:async (el, id) => {
+    const st = S.settings.strategies.find(x => x.id === id); if (!st) return;
+    if (!(await confirmBox('刪除這個策略？', `「${st.name}」的策略內容會被刪除；過去的交易紀錄不受影響。`, '刪除', true))) return;
+    S.settings.strategies = S.settings.strategies.filter(x => x.id !== id); S.strat = null; await saveSettings(); render(); toast('已刪除策略');
+  },
+  anatab:(el) => { S.anaTab = el.dataset.v; render(); },
+  applysize:(el) => { const e = $('#f_notional'); if (e) { e.value = el.dataset.v; updatePV(); } },
+  arradd:(el) => { const [k1, k2] = el.dataset.arr.split('.'), arr = S.settings[k1][k2]; if (arr.length >= 10) { toast('最多 10 列'); return; } arr.push(k2 === 'grades' ? {name:'新等級', min:3, size:30} : {min:0, pts:0}); S.settings[k1] = mergeSettings(S.settings)[k1]; saveSettings(); recompute(); render(); },
+  arrrm:(el) => { const [k1, k2] = el.dataset.arr.split('.'), arr = S.settings[k1][k2]; if (arr.length <= 1) { toast('至少保留一列'); return; } arr.splice(+el.dataset.i, 1); S.settings[k1] = mergeSettings(S.settings)[k1]; saveSettings(); recompute(); render(); },
   new:() => S.view === 'grid' ? openGridForm() : openForm(), gedit:(el, id) => openGridForm(id),
   gdel:async (el, id) => { if (!(await confirmBox('刪除這個網格紀錄？', '刪除後無法復原。', '刪除', true))) return; S.grids = S.grids.filter(x => x.id !== id); await saveGrids(); render(); toast('已刪除'); }, close:() => closeModal(), view:(el, id) => openDetail(id), edit:(el, id) => { openForm(id); },
-  dup:(el, id) => { const t = S.trades.find(x => x.id === id); openForm(null, {...t, id:null, exit:null, closeAt:null, closes:[], actual:null, openAt:nowLocal(), review:'', shot:null, mistakes:[], checks:[], rating:0, fees:0, feeOpen:0, feeClose:0, funding:0, demo:false}); },
+  dup:(el, id) => { const t = S.trades.find(x => x.id === id); openForm(null, {...t, id:null, exit:null, closeAt:null, closes:[], actual:null, openAt:nowLocal(), review:'', shot:null, mistakes:[], checks:[], rating:0, fees:0, feeOpen:0, feeClose:0, funding:0, demo:false, followed:'', exitReason:'', htf:'', ltf:'', coreOk:false, keyHit:false, sigOk:false}); },
   del:async (el, id) => {
     if (!(await confirmBox('刪除這筆交易？', '刪除後無法復原。', '刪除', true))) return;
     S.trades = S.trades.filter(x => x.id !== id); await persist(() => IDB.del(id)); recompute(); closeModal(); render(); toast('已刪除');
@@ -1069,7 +1310,7 @@ document.addEventListener('click', e => {
   if (el.tagName === 'A') e.preventDefault();
   const fn = ACT[el.dataset.act]; if (fn) fn(el, el.dataset.id || (el.closest('[data-id]') || {dataset:{}}).dataset.id, e);
 });
-document.addEventListener('submit', e => { if (e.target.id === 'tf') submitForm(e); if (e.target.id === 'gf') submitGrid(e); if (e.target.id === 'af') authSubmit(e); });
+document.addEventListener('submit', e => { if (e.target.id === 'tf') submitForm(e); if (e.target.id === 'gf') submitGrid(e); if (e.target.id === 'af') authSubmit(e); if (e.target.id === 'sf') submitStrat(e); });
 document.addEventListener('input', e => {
   const el = e.target;
   if (el.closest('#tf')) updatePV();
@@ -1081,7 +1322,14 @@ document.addEventListener('change', async e => {
   if (el.closest('#tf')) updatePV();
   if (el.closest('#gf')) updateGP();
   if (el.dataset.f) { S.f[el.dataset.f] = el.value; S.limit = 50; render(); }
-  else if (el.dataset.s) { S[el.dataset.s] = el.value; render(); }
+  else if (el.dataset.s) { S[el.dataset.s] = el.type === 'checkbox' ? el.checked : el.value; render(); }
+  else if (el.dataset.arr) {
+    const [k1, k2] = el.dataset.arr.split('.'), arr = S.settings[k1][k2], row = arr[+el.dataset.i], f = el.dataset.f; if (!row) return;
+    const v = el.type === 'number' ? num(el.value) : el.value.trim();
+    if (el.type === 'number' ? (v == null || v < 0) : !v) { toast('內容無效'); render(); return; }
+    if (k2 === 'grades' && f === 'name' && S.settings.score.neutralCap === row.name) S.settings.score.neutralCap = v;
+    row[f] = v; S.settings[k1] = mergeSettings(S.settings)[k1]; await saveSettings(); recompute(); render(); toast('設定已儲存');
+  }
   else if (el.dataset.set) {
     const path = el.dataset.set.split('.'), key = path.pop(); let o = S.settings; path.forEach(p => o = o[p]);
     let v = el.type === 'checkbox' ? el.checked : el.type === 'number' ? num(el.value) : el.value.trim();
@@ -1094,7 +1342,7 @@ document.addEventListener('change', async e => {
     el.value = '';
   }
 });
-$('#modal').addEventListener('mousedown', e => { if (e.target.id === 'modal' && !$('#tf')) closeModal(); });
+$('#modal').addEventListener('mousedown', e => { if (e.target.id === 'modal' && !$('#tf') && !$('#sf')) closeModal(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#confirm').classList.contains('show')) $('#confirm').classList.remove('show'); else closeModal(); } });
 $('#rangeSel').addEventListener('change', e => { S.range = e.target.value; render(); });
 $('#themeBtn').addEventListener('click', () => { const o = ['auto', 'light', 'dark'], s = S.settings; s.theme = o[(o.indexOf(s.theme) + 1) % 3]; saveSettings(); applyTheme(); render(); toast('主題：' + {auto:'跟隨系統', light:'淺色', dark:'深色'}[s.theme]); });
@@ -1116,11 +1364,11 @@ function chrome(){
   $('#title').textContent = NAV.find(n => n[0] === S.view)[1];
   $('#subtitle').textContent = SUB[S.view];
   const e = $('#eqMini'); e.textContent = '$' + fmt(S.equity); e.className = 'num';
-  const rs = $('#rangeSel'); rs.style.display = ['dashboard', 'analytics', 'discipline'].includes(S.view) ? '' : 'none'; rs.value = S.range; chromeCloud();
+  const rs = $('#rangeSel'); rs.style.display = ['dashboard', 'analytics'].includes(S.view) ? '' : 'none'; rs.value = S.range; chromeCloud();
 }
 function render(){
   charts.forEach(c => c.destroy()); charts = []; LATER = [];
-  const v = {dashboard:vDashboard, trades:vTrades, analytics:vAnalytics, discipline:vDiscipline, calendar:vCalendar, grid:vGrid, settings:vSettings}[S.view];
+  const v = {strategy:vStrategy, dashboard:vDashboard, trades:vTrades, analytics:vAnalytics, grid:vGrid, settings:vSettings}[S.view] || vStrategy;
   const y = window.scrollY; $('#view').innerHTML = v(); LATER.forEach(f => f()); chrome(); window.scrollTo(0, y);
 }
 
