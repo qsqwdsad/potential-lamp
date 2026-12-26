@@ -401,6 +401,43 @@ function violList(t, c, eq){
   return v;
 }
 const VL = {lev:'槓桿超限', sl:'規則：未設止損', risk:'單筆風險超限', size:'倉位超過評分建議'};
+const STRAT_TPL = {
+  '突破':{structure:'價格在整理或壓縮後準備選擇方向；大週期方向不與突破方向相反。波動由收斂轉為放大的環境。',
+    entry:'① 實體 K 收盤突破關鍵壓力（做多）或支撐（做空），不只是影線\n② 突破時成交量明顯放大\n③ 突破後回測不破，出現確認 K 再進；或價格越過突破 K 的高（低）點才進\n④ 突破 K 已大幅延伸就不追',
+    stop:'回到突破位另一側（回到區間內＝假突破失效）；或突破 K 反向端外側，並留緩衝避免影線掃損。',
+    target:'整理區間高度往突破方向等距投射；或下一個關鍵區。第一批約 1R～2R 減碼，剩餘部位移動停損。',
+    size:'依停損距離與評分等級計算。假突破機率高，不追價加碼；回測確認後才可考慮加碼，總風險不超過規則上限。'},
+  '回踩':{structure:'大週期為明確趨勢（多頭：更高的高點、更高的低點；空頭相反），價格回到先前突破位、結構低（高）點、均線或其他關鍵區。',
+    entry:'① 回踩進入關鍵區，回踩過程量縮、力道減弱\n② 出現順勢訊號 K（吞噬、長下（上）影線、拒絕 K）\n③ 價格越過訊號 K 高（低）點才進場\n④ 小週期結構轉回與大週期同向',
+    stop:'回踩的結構低點（做空為高點）外側，或訊號 K 的極端點外側。',
+    target:'前一個高（低）點，或下一個關鍵區；預期盈虧比至少 2R。',
+    size:'順著大週期趨勢，評分夠高可用標準部位；回踩已跌破（漲破）結構時不做。'},
+  '區間':{structure:'價格在明確的上下緣之間來回，沒有明顯趨勢；上下緣各被測試兩次以上。屬於中性結構，評分最高只到 B+。',
+    entry:'① 只在區間邊緣交易，區間中間不做\n② 到下緣出現止跌訊號 K 做多；到上緣出現止漲訊號 K 做空\n③ 等訊號 K 確認後進場，不預掛單猜邊緣',
+    stop:'區間外側：下緣下方（做空為上緣上方），留緩衝避免影線掃損；有效收盤突破區間就視為失效。',
+    target:'第一目標區間中線，第二目標對側邊緣，分批出場。',
+    size:'中性結構約五成部位；區間被有效突破後暫停這個策略，改看「突破」。'},
+  '趨勢跟隨':{structure:'大週期有明確趨勢（更高的高點與低點，或更低的高點與低點），價格位於趨勢均線的同一側，結構尚未被破壞。',
+    entry:'① 只順大週期方向，不逆勢摸頂抄底\n② 等價格回檔後再創新高（低），或小回檔守住結構後出現順勢訊號 K\n③ 小週期結構與大週期一致',
+    stop:'最近一個結構低點（做空為高點）外側；結構被破壞就離場。',
+    target:'不設固定終點：第一批 2R 或前高（低）先減碼，其餘用移動停損，每形成新的更高低點就上移。',
+    size:'大小週期都一致時可到標準部位；漲（跌）幅過大、離均線過遠的末端降低部位。'},
+  '反轉':{structure:'趨勢已延伸很久，或價格到大週期關鍵區（歷史高低點、重要支撐壓力），並出現動能背離或結構開始轉變。這是逆大週期的交易，風險高。',
+    entry:'① 不預測頂底，等關鍵區出現明確的反轉訊號 K\n② 小週期結構先轉向（突破前一個擺動點）才進，寧可晚進\n③ 沒有確認就不做',
+    stop:'反轉訊號 K 的極端點（高點或低點）外側；結構失效就離場。',
+    target:'目標保守：前一個擺動高低點、均線或下一個關鍵區；第一批到價後減碼，並把停損移到保本。',
+    size:'逆大週期，部位縮小（約五成或更低）；虧損後不攤平、不加碼。'},
+  '斐波那契':{structure:'一波明確的推動之後出現回檔，預期回檔後延續原方向，且大週期方向與延續方向一致。',
+    entry:'① 從這一波的起點畫到終點，觀察 0.5～0.618（0.382、0.786 作為參考）\n② 回撤位要與其他關鍵區重疊（前高低、均線、結構位）才有意義\n③ 出現訊號 K 確認後再進，不單靠斐波那契價位掛單',
+    stop:'進場所依據的回撤位再下一檔外側（例如進 0.618 就放 0.786 外側），或這一波起點外側。',
+    target:'這一波的終點（前高或前低）；其後可參考延伸 1.272、1.618，分批出場。',
+    size:'依停損距離與評分等級計算；回撤愈深停損愈近但失敗率也高，不因為停損近就放大部位。'},
+  '盤整':{structure:'價格在窄幅範圍壓縮，高低點逐步收斂、K 棒實體變小、量縮，還沒選擇方向；常出現在一波走勢後（旗形、三角收斂）或關鍵區附近。',
+    entry:'① 盤整期間以觀望為主，中間不做\n② 優先順著盤整前的主趨勢方向\n③ 等實體 K 收盤突破盤整邊界，再等回測確認，或越過突破 K 的高（低）點才進',
+    stop:'盤整的另一側外側，或盤整中點外側（視進場方式）；突破後又回到盤整內就離場。',
+    target:'盤整高度往突破方向等距投射，或前一個擺動點、下一個關鍵區。',
+    size:'方向未明時不下重注，突破確認後才依評分給部位；大週期中性時評分最高到 B+。'}
+};
 const HTF = {up:'多頭', range:'中性', down:'空頭'};
 const EXIT_REASONS = ['達到目標', '觸及止損', '移動止損/保本', '提前主動出場', '結構改變', '時間到', '其他'];
 const maxScore = cfg => cfg.wHtf + cfg.wLtf + cfg.wKey + cfg.wSig + Math.max(0, ...cfg.rrTiers.map(x => x.pts));
@@ -835,7 +872,7 @@ function vStrategy(){
     .map(([k, v]) => `<div class="sp-row"><span>${k}</span><p>${v ? esc(v) : '<span class="muted">（還沒填，按「編輯」補上）</span>'}</p></div>`).join('');
   const cl = dataset().all.filter(t => t.strats.includes(cur.name)), a = aggR(cl), comp = cl.filter(t => S.D[t.id].compliant).length;
   const tile = (l, v, cls) => `<div class="kpi"><span>${l}</span><b class="${cls || ''}">${v}</b></div>`;
-  return `<div class="pills">${L.map(x => `<button class="pill ${x.id === cur.id ? 'on' : ''}" data-act="stratsel" data-id="${x.id}">${esc(x.name)}</button>`).join('')}<button class="btn sm" data-act="stratnew">＋ 新增策略</button></div>
+  return `<div class="pills">${L.map(x => `<button class="pill ${x.id === cur.id ? 'on' : ''}" data-act="stratsel" data-id="${x.id}">${esc(x.name)}</button>`).join('')}<button class="btn sm" data-act="stratnew">＋ 新增策略</button>${L.some(x => STRAT_TPL[x.name] && ['structure', 'entry', 'stop', 'target', 'size'].some(k => !x[k])) ? '<button class="btn sm" data-act="stpl">補上範本內容（只填空白欄位）</button>' : ''}</div>
   <div class="card sp mb"><div class="sp-h"><div><small class="muted">我的策略（一頁化）</small><h2>${esc(cur.name)}</h2></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-act="stratuse" data-id="${cur.id}">用這個策略開單</button><button class="btn" data-act="stratedit" data-id="${cur.id}">編輯</button><button class="btn danger" data-act="stratdel" data-id="${cur.id}">刪除</button></div></div>${rows}</div>
   ${scoreRefHTML()}
@@ -848,6 +885,7 @@ function openStratForm(id){
   const ta = (label, fid, val, ph) => `<div class="field"><label class="fl" for="${fid}">${label}</label><textarea id="${fid}" maxlength="400" rows="2" placeholder="${ph}">${esc(val)}</textarea></div>`;
   openModal(`<div class="dlg" style="max-width:640px"><div class="dh"><h2>${id ? '編輯策略' : '新增策略'}</h2><button class="btn sm" data-act="close">關閉</button></div>
   <form id="sf" novalidate><div class="db">
+    ${id ? '' : `<div class="field"><label class="fl" for="s_tpl">從範本帶入（選填）</label><select id="s_tpl" style="width:100%"><option value="">不使用範本</option>${Object.keys(STRAT_TPL).map(k => `<option>${k}</option>`).join('')}</select></div>`}
     ${field('策略名稱', 's_name', x.name, 'text', 'maxlength="40" placeholder="例：多頭結構回檔做多"')}
     ${ta('適用市場結構', 's_structure', x.structure, '多頭、空頭或中性結構中的哪一種')}
     ${ta('進場條件', 's_entry', x.entry, '核心條件，符合才進場')}
@@ -1284,6 +1322,13 @@ const ACT = {
     let row = $$('#tps .trow')[0]; if (!row) { addTpRow(); row = $$('#tps .trow')[0]; }
     row.querySelector('.tp_price').value = px; updatePV();
   },
+  stpl:async () => {
+    if (!(await confirmBox('補上範本內容', '只會填入「空白」的欄位，你已經寫的內容不會被改動。補上後仍可逐項編輯。', '補上'))) return;
+    let n = 0;
+    S.settings.strategies.forEach(x => { const tp = STRAT_TPL[x.name]; if (!tp) return; ['structure', 'entry', 'stop', 'target', 'size'].forEach(k => { if (!x[k]) { x[k] = tp[k]; n++; } }); });
+    if (!n) { toast('沒有需要補的欄位'); return; }
+    await saveSettings(); render(); toast(`已補上 ${n} 個空白欄位`);
+  },
   stratsel:(el, id) => { S.strat = id; render(); },
   stratnew:() => openStratForm(),
   stratedit:(el, id) => openStratForm(id),
@@ -1371,6 +1416,7 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', async e => {
   const el = e.target;
+  if (el.id === 's_tpl') { const tp = STRAT_TPL[el.value]; if (tp) { $('#s_name').value = el.value; ['structure', 'entry', 'stop', 'target', 'size'].forEach(k => { $('#s_' + k).value = tp[k]; }); } return; }
   if (el.closest('#tf')) updatePV();
   if (el.closest('#gf')) updateGP();
   if (el.dataset.f) { S.f[el.dataset.f] = el.value; S.limit = 50; render(); }
