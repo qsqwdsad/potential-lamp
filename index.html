@@ -147,7 +147,7 @@ td small{display:block;color:var(--muted);font-size:12px}
 .shot{max-width:100%;max-height:220px;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;display:block;margin-top:8px}
 .kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
 .kv div{background:var(--panel2);border-radius:10px;padding:10px 12px}.kv span{font-size:12px;color:var(--muted);display:block}.kv b{font-size:15px}
-.crow{display:grid;grid-template-columns:1.2fr .9fr 1.5fr 1fr auto;gap:8px;align-items:end;margin-bottom:8px}
+.crow{display:grid;grid-template-columns:1.2fr .9fr 1.6fr auto;gap:8px;align-items:end;margin-bottom:8px}
 .trow{display:grid;grid-template-columns:1fr 1fr .8fr auto;gap:8px;align-items:end;margin-bottom:8px}
 .sp{padding:22px 24px}
 .sp-h{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:12px}
@@ -282,7 +282,7 @@ const SUB = {strategy:'交易前先看這裡：你的策略、評分表與部位
 const DEFAULTS = {
   brand:'TradeLedger Pro', trader:'', capital:1000, theme:'auto',
   rules:{maxRiskPct:2, maxDailyLoss:50, maxTradesPerDay:5, maxLeverage:20, requireSL:true},
-  feeRate:{open:0, close:0}, mmr:0.5,
+  feeRate:{market:0, limit:0, openType:'market', closeType:'market'}, mmr:0.5,
   score:{wHtf:3, wLtf:1, wKey:1, wSig:1, minRR:1, rrTiers:[{min:3, pts:2}, {min:2, pts:1}, {min:1, pts:0}], grades:[{name:'A+', min:7, size:100}, {name:'A', min:6, size:70}, {name:'B+', min:5, size:50}], neutralCap:'B+'},
   checklist:[
     {id:'c1',text:'符合策略的進場條件'},{id:'c2',text:'已設定止損'},{id:'c3',text:'單筆風險在規則內'},
@@ -345,7 +345,7 @@ function norm(o){
   const t = {
     id:str(o.id || uid(), 40), coin:str(o.coin, 20).toUpperCase().trim(), dir:o.dir === 'Short' ? 'Short' : 'Long',
     lev:Math.max(1, Math.round(n(o.lev) || 1)), notional:n(o.notional), entry:n(o.entry), exit:n(o.exit), sl:n(o.sl), tp:n(o.tp),
-    mode:['isolated', 'split'].includes(o.mode) ? o.mode : 'cross', mbal:(n(o.mbal) > 0 ? n(o.mbal) : null), liqPx:(n(o.liqPx) > 0 ? n(o.liqPx) : null), htf:['up', 'down', 'range'].includes(o.htf) ? o.htf : '', ltf:['up', 'down', 'range'].includes(o.ltf) ? o.ltf : '', coreOk:!!o.coreOk, keyHit:!!o.keyHit, sigOk:!!o.sigOk, followed:['yes', 'no'].includes(o.followed) ? o.followed : '', exitReason:str(o.exitReason, 30), actual:n(o.actual), fees:0, feeOpen:0, feeClose:0, funding:0, closes:[], tps:[], sls:[], strats:[], openAt:str(o.openAt, 16), closeAt:null, exchange:str(o.exchange, 60), strategy:str(o.strategy, 60), tf:str(o.tf, 10),
+    mode:['isolated', 'split'].includes(o.mode) ? o.mode : 'cross', mbal:(n(o.mbal) > 0 ? n(o.mbal) : null), liqPx:(n(o.liqPx) > 0 ? n(o.liqPx) : null), htf:['up', 'down', 'range'].includes(o.htf) ? o.htf : '', ltf:['up', 'down', 'range'].includes(o.ltf) ? o.ltf : '', coreOk:!!o.coreOk, keyHit:!!o.keyHit, sigOk:!!o.sigOk, followed:['yes', 'no'].includes(o.followed) ? o.followed : '', exitReason:str(o.exitReason, 30), openType:['market', 'limit'].includes(o.openType) ? o.openType : '', closeType:['market', 'limit'].includes(o.closeType) ? o.closeType : '', feeAuto:!!o.feeAuto, actual:n(o.actual), fees:0, feeOpen:0, feeClose:0, funding:0, closes:[], tps:[], sls:[], strats:[], openAt:str(o.openAt, 16), closeAt:null, exchange:str(o.exchange, 60), strategy:str(o.strategy, 60), tf:str(o.tf, 10),
     emotion:str(o.emotion, 20), rating:Math.min(5, Math.max(0, Math.round(n(o.rating) || 0))),
     checks:Array.isArray(o.checks) ? o.checks.map(x => str(x, 40)) : [], mistakes:Array.isArray(o.mistakes) ? o.mistakes.map(x => str(x, 60)) : [],
     notes:str(o.notes), review:str(o.review), shot:(typeof o.shot === 'string' && o.shot.startsWith('data:image/') && o.shot.length <= 700000) ? o.shot : null, demo:!!o.demo, updatedAt:Math.max(0, n(o.updatedAt) || 0), chartUrl:(typeof o.chartUrl === 'string' && /^https?:\/\/\S+$/i.test(o.chartUrl.trim()) && o.chartUrl.trim().length <= 500) ? o.chartUrl.trim() : ''
@@ -834,8 +834,11 @@ function vSettings(){
   return `<div class="grid g2 mb"><div class="card"><h3>品牌與帳戶</h3>
     ${fld('產品 / 品牌名稱', 'brand', s.brand, 'text', 'maxlength="30"')}${fld('交易者名稱', 'trader', s.trader, 'text', 'maxlength="30"')}
     ${fld('起始本金 (USDT)', 'capital', s.capital, 'number', 'min="1" step="any"')}
-    ${fld('開倉手續費率 (%)', 'feeRate.open', s.feeRate.open, 'number', 'min="0" step="0.0001"')}${fld('平倉手續費率 (%)', 'feeRate.close', s.feeRate.close, 'number', 'min="0" step="0.0001"')}
-    <p class="muted" style="font-size:12px;margin:-4px 0 12px">依你在派網帳戶實際適用的費率填寫，只用於表單的「依費率估算」按鈕。</p>
+    <div class="row2">${fld('市價單費率 (%)', 'feeRate.market', s.feeRate.market, 'number', 'min="0" step="0.0001"')}${fld('限價單費率 (%)', 'feeRate.limit', s.feeRate.limit, 'number', 'min="0" step="0.0001"')}</div>
+    <div class="row2"><div class="field"><label class="fl">預設開倉方式</label><select data-set="feeRate.openType" style="width:100%"><option value="market" ${s.feeRate.openType === 'market' ? 'selected' : ''}>市價單</option><option value="limit" ${s.feeRate.openType === 'limit' ? 'selected' : ''}>限價單</option></select></div>
+    <div class="field"><label class="fl">預設平倉方式</label><select data-set="feeRate.closeType" style="width:100%"><option value="market" ${s.feeRate.closeType === 'market' ? 'selected' : ''}>市價單</option><option value="limit" ${s.feeRate.closeType === 'limit' ? 'selected' : ''}>限價單</option></select></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px"><button class="btn sm" data-act="feepx">填入派網費率（市價 0.05%、限價 0.02%）</button><button class="btn sm" data-act="refee">依目前費率重算所有交易的手續費</button></div>
+    <p class="muted" style="font-size:12px;margin:-4px 0 12px">依你在派網帳戶實際適用的費率填寫。費率是開倉與平倉各收一次。每筆交易會依「開倉方式、平倉方式」自動估算手續費（這裡設預設，個別交易可在進階裡改），不用逐筆輸入；有填「實際盈虧」時以實際為準。資金費不會自動計算。</p>
     ${fld('維持保證金率 (%)', 'mmr', s.mmr, 'number', 'min="0" step="0.01"')}
     <p class="muted" style="font-size:12px;margin:-4px 0 12px">用來估算強平價。不同幣種與倉位大小的實際值不同，估算僅供參考，表單可直接填入派網顯示的強平價。</p>
     <div class="field"><label class="fl">主題</label><select data-set="theme" style="width:100%"><option value="auto" ${s.theme === 'auto' ? 'selected' : ''}>跟隨系統</option><option value="light" ${s.theme === 'light' ? 'selected' : ''}>淺色</option><option value="dark" ${s.theme === 'dark' ? 'selected' : ''}>深色</option></select></div></div>
@@ -1016,7 +1019,7 @@ function openForm(id, preset){
   const s = S.settings, cur = s.strategies.find(x => x.id === S.strat) || s.strategies[0];
   const t = id ? S.trades.find(x => x.id === id) : (preset || {dir:'Long', lev:10, openAt:nowLocal(), checks:[], mistakes:[], rating:0, emotion:'冷靜', fees:0, mode:'cross', closes:[], tps:[], sls:[], strats:(cur ? [cur.name] : []), htf:'', ltf:'', followed:'', exitReason:'', tf:'1h', exchange:(s.exchanges[0] || '')});
   if (!t) return;
-  FORM = {shot:t.shot || null, editId:id || null, rating:t.rating || 0, checks:t.checks || []};
+  FORM = {shot:t.shot || null, editId:id || null, rating:t.rating || 0, checks:t.checks || [], keep:{mbal:t.mbal ?? null, liqPx:t.liqPx ?? null, feeOpen:t.feeOpen ?? 0, funding:t.funding ?? 0, feeAuto:!!t.feeAuto}};
   const names = s.strategies.map(x => x.name); (t.strats || []).forEach(n => { if (!names.includes(n)) names.push(n); });
   const rad = (name, val, label, now) => `<label><input type="radio" name="${name}" value="${val}" ${now === val ? 'checked' : ''}><span>${label}</span></label>`;
   const ckb = (cid, label, on) => `<label class="chk"><input type="checkbox" id="${cid}" ${on ? 'checked' : ''}><span>${label}</span></label>`;
@@ -1028,6 +1031,7 @@ function openForm(id, preset){
       <div class="row2"><div class="field"><label class="fl">方向</label><div class="seg">${rad('f_dir', 'Long', '多頭 Long', t.dir)}${rad('f_dir', 'Short', '空頭 Short', t.dir)}</div></div>
       ${field('幣種', 'f_coin', t.coin, 'text', 'list="dl_coin" placeholder="BTC" autocomplete="off" maxlength="20"')}</div>
       <div class="row3">${field('進場點位', 'f_entry', t.entry, 'number', 'min="0" step="any"')}${field('槓桿 (X)', 'f_lev', t.lev, 'number', 'min="1" step="1"')}${field('倉位價值 (USDT)', 'f_notional', t.notional, 'number', 'min="0" step="any" placeholder="留空＝自動計算"')}</div>
+      <div class="field"><label class="fl">保證金模式</label><div class="seg sm">${rad('f_mode', 'cross', '全倉', t.mode || 'cross')}${rad('f_mode', 'isolated', '逐倉', t.mode)}${rad('f_mode', 'split', '分倉', t.mode)}</div><div id="liqnote" class="muted" style="font-size:12.5px;margin-top:4px"></div></div>
       <div class="field"><label class="fl">止盈 (TP) <span style="float:right;white-space:nowrap"><button type="button" class="btn sm" data-act="tpr" data-v="1.5">1.5R</button> <button type="button" class="btn sm" data-act="tpr" data-v="2">2R</button> <button type="button" class="btn sm" data-act="tpr" data-v="3">3R</button> <button type="button" class="btn sm" data-act="addtp">＋ 分批</button></span></label><div id="tps"></div><div id="tpsum" class="muted" style="font-size:12.5px"></div></div>
       <div class="field"><label class="fl">止損 (SL) <button type="button" class="btn sm" data-act="addsl" style="float:right">＋ 分批</button></label><div id="sls"></div><div id="slsum" class="muted" style="font-size:12.5px"></div></div>
       <div class="row2"><div class="field"><label class="fl" for="f_tf">時區（週期）</label><select id="f_tf" style="width:100%"><option value="">未填</option>${TFS.map(x => `<option ${t.tf === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
@@ -1046,11 +1050,10 @@ function openForm(id, preset){
       <div class="row2"><div class="field"><label class="fl">這筆有照計畫嗎？</label><div class="seg sm">${rad('f_fol', 'yes', '照計畫', t.followed)}${rad('f_fol', 'no', '沒照計畫', t.followed)}</div></div>
       <div class="field"><label class="fl" for="f_exr">出場原因</label><select id="f_exr" style="width:100%"><option value="">未填</option>${EXIT_REASONS.map(x => `<option ${t.exitReason === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div></div>
       <div class="field"><label class="fl" for="f_rev">復盤備註（當時的市場狀況、學到什麼）</label><textarea id="f_rev" maxlength="2000" rows="2">${esc(t.review)}</textarea></div></details>
-    <details class="adv"><summary>進階選填（保證金、費用、開倉時間、標籤、圖表）</summary>
-      <div class="fs"><h4>保證金與強平</h4><div class="row3"><div class="field"><label class="fl" for="f_mode">保證金模式</label><select id="f_mode" style="width:100%"><option value="cross" ${(t.mode || 'cross') === 'cross' ? 'selected' : ''}>全倉</option><option value="isolated" ${t.mode === 'isolated' ? 'selected' : ''}>逐倉</option><option value="split" ${t.mode === 'split' ? 'selected' : ''}>分倉</option></select></div>${field('動用保證金總額 (USDT)', 'f_mbal', t.mbal, 'number', 'min="0" step="any" placeholder="留空自動"')}${field('派網顯示的強平價', 'f_liq', t.liqPx, 'number', 'min="0" step="any"')}</div>
-      <p class="muted" style="font-size:12px">全倉填帳戶可動用餘額（留空用日誌的帳戶淨值）；逐倉與分倉填該倉位自己的保證金。強平價有填會優先使用。</p></div>
-      <div class="fs"><h4>費用 <button type="button" class="btn sm" data-act="feeest" style="float:right">依費率估算</button></h4><div class="row2">${field('開倉手續費 (USDT)', 'f_feeo', t.feeOpen ?? 0, 'number', 'min="0" step="any"')}${field('資金費 (USDT)', 'f_fund', t.funding ?? 0, 'number', 'step="any"')}</div><p class="muted" style="font-size:12px">資金費：付出填正數，收到填負數。平倉手續費填在各筆平倉紀錄裡。</p></div>
+    <details class="adv"><summary>進階選填（開倉時間、標籤、圖表）</summary>
       <div class="fs"><h4>其他</h4><div class="row3">${field('開倉時間', 'f_open', t.openAt, 'datetime-local')}${field('平台', 'f_ex', t.exchange, 'text', 'list="dl_ex" maxlength="60"')}<div class="field"><label class="fl" for="f_emo">交易時情緒</label><select id="f_emo" style="width:100%">${EMOTIONS.map(x => `<option ${t.emotion === x ? 'selected' : ''}>${x}</option>`).join('')}</select></div></div>
+      <div class="row2"><div class="field"><label class="fl" for="f_otype">開倉方式（影響手續費）</label><select id="f_otype" style="width:100%"><option value="">用設定的預設</option><option value="market" ${t.openType === 'market' ? 'selected' : ''}>市價單</option><option value="limit" ${t.openType === 'limit' ? 'selected' : ''}>限價單</option></select></div>
+      <div class="field"><label class="fl" for="f_ctype">平倉方式（影響手續費）</label><select id="f_ctype" style="width:100%"><option value="">用設定的預設</option><option value="market" ${t.closeType === 'market' ? 'selected' : ''}>市價單</option><option value="limit" ${t.closeType === 'limit' ? 'selected' : ''}>限價單</option></select></div></div>
       <label class="fl">錯誤標籤 <span style="font-weight:400">（沒有就不選）</span></label><div class="chips">${s.mistakes.map(x => `<label class="chip mis"><input type="checkbox" class="f_mis" value="${esc(x)}" ${t.mistakes.includes(x) ? 'checked' : ''}>${esc(x)}</label>`).join('')}</div></div>
       <div class="fs"><h4>圖表</h4>${field('圖表連結（TradingView 快照等）', 'f_url', t.chartUrl, 'text', 'placeholder="https://www.tradingview.com/x/..." maxlength="500" inputmode="url"')}
       <div class="field"><label class="fl">圖表截圖 <span class="muted" style="font-weight:400">· 只存在這台裝置，不會同步到雲端</span></label><button type="button" class="btn sm" data-act="pickshot">選擇圖片</button> <button type="button" class="btn sm danger" data-act="rmshot" id="rmshot" style="${FORM.shot ? '' : 'display:none'}">移除</button><div id="shotbox">${FORM.shot ? `<img class="shot" src="${FORM.shot}" alt="截圖">` : ''}</div></div></div></details>
@@ -1080,7 +1083,7 @@ function addCloseRow(c){
   el.innerHTML = `<div><label class="fl">平倉價</label><input type="number" class="cl_price" step="any" min="0" value="${c.price ?? ''}"></div>
   <div><label class="fl">比例 %</label><input type="number" class="cl_pct" step="any" min="0" max="100" list="dl_pct" value="${c.pct ?? Math.max(0, +(100 - cur).toFixed(2))}"></div>
   <div><label class="fl">時間</label><input type="datetime-local" class="cl_at" value="${esc(c.at || nowLocal())}"></div>
-  <div><label class="fl">手續費</label><input type="number" class="cl_fee" step="any" min="0" value="${c.fee ?? 0}"></div>
+  <input type="hidden" class="cl_fee" value="${c.fee ?? 0}">
   <button type="button" class="btn sm danger" data-act="rmclose" title="移除">✕</button>`;
   $('#closes').appendChild(el);
 }
@@ -1088,6 +1091,7 @@ function readForm(){
   const g = id => { const e = $('#' + id); return e ? e.value : ''; };
   const rv = n => { const e = $('input[name=' + n + ']:checked'); return e ? e.value : ''; };
   const ck = id => { const e = $('#' + id); return !!(e && e.checked); };
+  const kp = FORM.keep || {mbal:null, liqPx:null, feeOpen:0, funding:0, feeAuto:false};
   const rows = $$('#closes .crow').map(r => ({price:num(r.querySelector('.cl_price').value), pct:num(r.querySelector('.cl_pct').value), at:r.querySelector('.cl_at').value, fee:num(r.querySelector('.cl_fee').value) || 0}));
   const ok = rows.filter(c => c.price > 0 && c.pct > 0 && c.pct <= 100 && c.at);
   const tpRows = $$('#tps .trow').map(r => ({price:num(r.querySelector('.tp_price').value), pct:num(r.querySelector('.tp_pct').value)}));
@@ -1097,8 +1101,8 @@ function readForm(){
   const strats = $$('.f_strat:checked').map(x => x.value).slice(0, 5);
   const t = {id:FORM.editId || uid(), coin:g('f_coin').trim().toUpperCase(), dir:rv('f_dir') || 'Long', lev:Math.round(num(g('f_lev')) || 0), notional:num(g('f_notional')),
     strats, strategy:strats[0] || '', htf:rv('f_htf'), ltf:rv('f_ltf'), coreOk:ck('f_core'), keyHit:ck('f_key'), sigOk:ck('f_sig'), followed:rv('f_fol'), exitReason:g('f_exr'),
-    mode:g('f_mode') || 'cross', mbal:num(g('f_mbal')), liqPx:num(g('f_liq')), actual:num(g('f_actual')), entry:num(g('f_entry')), exit:null, sl:null, sls:okSl, _badSl:fSl.length - okSl.length, tp:null, tps:okTp, _badTp:fTp.length - okTp.length,
-    feeOpen:num(g('f_feeo')) || 0, funding:num(g('f_fund')) || 0, openAt:g('f_open'), closeAt:null, closes:ok, _bad:rows.length - ok.length,
+    mode:rv('f_mode') || 'cross', mbal:kp.mbal, liqPx:kp.liqPx, actual:num(g('f_actual')), entry:num(g('f_entry')), exit:null, sl:null, sls:okSl, _badSl:fSl.length - okSl.length, tp:null, tps:okTp, _badTp:fTp.length - okTp.length,
+    feeOpen:kp.feeOpen, funding:kp.funding, feeAuto:kp.feeAuto, openType:g('f_otype'), closeType:g('f_ctype'), openAt:g('f_open'), closeAt:null, closes:ok, _bad:rows.length - ok.length,
     exchange:g('f_ex').trim(), tf:g('f_tf'), emotion:g('f_emo'), rating:FORM.rating || 0, checks:FORM.checks || [], mistakes:$$('.f_mis:checked').map(x => x.value),
     notes:g('f_notes').trim(), review:g('f_rev').trim(), chartUrl:g('f_url').trim(), shot:FORM.shot};
   deriveClose(t); deriveTp(t); deriveSl(t); return t;
@@ -1149,6 +1153,10 @@ function updatePV(){
       <div class="pts">大週期 +${sc.pts.htf}　小週期 +${sc.pts.ltf}　關鍵區 +${sc.pts.key}　訊號 K +${sc.pts.sig}　盈虧比 +${sc.pts.rr}</div></div>`;
   }
   const sg = suggestSize(t, sc && sc.scored ? sc : null);
+  const ln = $('#liqnote'); if (ln) {
+    const nv = t.notional > 0 ? t.notional : (sg ? sg.notional : 0), cl = (t.entry > 0 && nv > 0 && t.lev > 0) ? calc({...t, notional:nv}) : null;
+    ln.textContent = (cl && cl.liq == null) ? '動用的保證金大於倉位價值，這筆單本身估算不會被強平（仍請以派網顯示為準）' : (cl && cl.liq != null) ? `估算強平價 ${price(cl.liq)}（距離進場價 ${fmt(cl.liqDist * 100, 1)}%）${t.mode === 'cross' || !t.mode ? '，全倉以日誌帳戶淨值估算，有其他持倉時實際會較近，請以派網顯示為準' : ''}` : '';
+  }
   const sugHTML = sg ? `<div class="pvs"><h4>建議倉位</h4><div class="sug" style="margin:0">依單筆風險上限 ${s.rules.maxRiskPct}%${sg.factor < 1 ? ' × ' + fmt(sg.factor * 100, 0) + '% 部位' : ''}，單筆風險約 ${usd(sg.risk)}<br>建議倉位價值 ≈ <b>$${fmt(sg.notional, 0)}</b> <button type="button" class="btn sm" data-act="applysize" data-v="${Math.round(sg.notional)}">套用</button>${t.notional > 0 ? '' : '<br><span class="muted">倉位價值留空，記錄時會自動採用這個數字。</span>'}</div></div>` : '';
   let calcHTML = `<div class="pvs"><h4>即時試算</h4><p class="muted">填好進場點位、止損與倉位後，這裡會計算風險與盈虧。</p></div>`;
   if (ok) {
@@ -1185,6 +1193,13 @@ async function submitForm(e){
   if (t._bad) return err('平倉紀錄有欄位未填完整：需要平倉價、比例（0–100%）與時間');
   if (tp100(t)) return err('累計平倉比例不能超過 100%');
   if (t.closes.some(c => c.at < t.openAt)) return err('平倉時間不能早於開倉時間');
+  const fr0 = S.settings.feeRate, rateOf = ty => ((ty === 'limit' ? fr0.limit : fr0.market) || 0);
+  if (!((t.feeOpen > 0 || t.closes.some(c => c.fee > 0)) && !t.feeAuto)) {
+    const ro = rateOf(t.openType || fr0.openType), rc = rateOf(t.closeType || fr0.closeType);
+    t.feeOpen = +(t.notional * ro / 100).toFixed(4);
+    t.closes = t.closes.map(c => ({...c, fee:+(t.notional / t.entry * c.price * c.pct / 100 * rc / 100).toFixed(4)}));
+    t.feeAuto = true; deriveClose(t);
+  }
   if (!FORM.editId) { const sc0 = scoreOf(t, calc(t)); if (sc0.scored && !sc0.gatesOk && !(await confirmBox('必備條件沒有全過', '依你的策略，這筆交易不該進場。仍要記錄嗎？這筆會被標記為「沒照計畫」。', '仍要記錄', true))) return; }
   const old = S.trades.find(x => x.id === t.id); if (old && old.demo) t.demo = true; t.updatedAt = Date.now();
   const n = norm(t); if (!n) return err('資料格式有誤，請檢查欄位');
@@ -1262,7 +1277,8 @@ function mergeSettings(o){
   const r = o.rules || {};
   s.rules = {maxRiskPct:pn(r.maxRiskPct, d.rules.maxRiskPct, 0, 100), maxDailyLoss:pn(r.maxDailyLoss, d.rules.maxDailyLoss), maxTradesPerDay:pn(r.maxTradesPerDay, d.rules.maxTradesPerDay, 0, 1000),
     maxLeverage:pn(r.maxLeverage, d.rules.maxLeverage, 1, 1000), requireSL:r.requireSL === undefined ? d.rules.requireSL : !!r.requireSL};
-  const fr = o.feeRate || {}; s.feeRate = {open:pn(fr.open, 0, 0, 100), close:pn(fr.close, 0, 0, 100)}; s.mmr = pn(o.mmr, 0.5, 0, 50);
+  const fr = o.feeRate || {}, legacyFee = Math.min(100, Math.max(num(fr.open) || 0, num(fr.close) || 0));
+  s.feeRate = {market:pn(fr.market, legacyFee, 0, 100), limit:pn(fr.limit, 0, 0, 100), openType:['market', 'limit'].includes(fr.openType) ? fr.openType : 'market', closeType:['market', 'limit'].includes(fr.closeType) ? fr.closeType : 'market'}; s.mmr = pn(o.mmr, 0.5, 0, 50);
   const sc = (o.score && typeof o.score === 'object') ? o.score : {}, ds = d.score;
   const tiers = Array.isArray(sc.rrTiers) ? sc.rrTiers.map(x => ({min:pn(x && x.min, null, 0, 100), pts:pn(x && x.pts, null, 0, 100)})).filter(x => x.min != null && x.pts != null).slice(0, 10) : ds.rrTiers;
   const grades = Array.isArray(sc.grades) ? sc.grades.map(x => ({name:String((x && x.name) ?? '').trim().slice(0, 10), min:pn(x && x.min, null, 0, 1000), size:pn(x && x.size, null, 0, 500)})).filter(x => x.name && x.min != null && x.size != null).slice(0, 10) : ds.grades;
@@ -1360,13 +1376,17 @@ const ACT = {
   tpeven:() => { const rows = $$('#tps .trow'), n = rows.length; if (!n) return; const each = Math.floor(10000 / n) / 100; let used = 0; rows.forEach((row, i) => { const v = i === n - 1 ? +(100 - used).toFixed(2) : each; used += v; row.querySelector('.tp_pct').value = v; }); updatePV(); },
   tp2close:() => { const t = readForm(); if (!t.tps.length) { toast('請先設定 TP 計畫'); return; } t.tps.forEach(x => addCloseRow({price:x.price, pct:x.pct, fee:0})); updatePV(); toast('已帶入 TP 計畫，請改成實際成交價與時間'); },
   rmclose:(el) => { el.closest('.crow').remove(); updatePV(); },
-  feeest:() => {
-    const r = S.settings.feeRate || {open:0, close:0};
-    if (!(r.open > 0 || r.close > 0)) { toast('請先到設定填入手續費率'); return; }
-    const t = readForm(); if (!(t.notional > 0) || !(t.entry > 0)) { toast('請先填入倉位價值與開倉價'); return; }
-    $('#f_feeo').value = +(t.notional * r.open / 100).toFixed(4);
-    $$('#closes .crow').forEach(row => { const pr = num(row.querySelector('.cl_price').value), pc = num(row.querySelector('.cl_pct').value); if (pr > 0 && pc > 0) row.querySelector('.cl_fee').value = +(t.notional / t.entry * pr * pc / 100 * r.close / 100).toFixed(4); });
-    updatePV();
+  feepx:async () => { S.settings.feeRate.market = 0.05; S.settings.feeRate.limit = 0.02; await saveSettings(); recompute(); render(); toast('已填入：市價 0.05%、限價 0.02%'); },
+  refee:async () => {
+    if (!(await confirmBox('重算手續費', '依目前的費率與開、平倉方式，重算所有「不是手動填寫」的交易手續費。手動填過手續費的舊交易不會被改。', '重算'))) return;
+    const fr = S.settings.feeRate, rateOf = ty => ((ty === 'limit' ? fr.limit : fr.market) || 0); let n = 0;
+    S.trades = S.trades.map(t => {
+      if ((t.feeOpen > 0 || t.closes.some(c => c.fee > 0)) && !t.feeAuto) return t;
+      const ro = rateOf(t.openType || fr.openType), rc = rateOf(t.closeType || fr.closeType);
+      const u = {...t, feeAuto:true, feeOpen:+(t.notional * ro / 100).toFixed(4), closes:t.closes.map(c => ({...c, fee:+(t.notional / t.entry * c.price * c.pct / 100 * rc / 100).toFixed(4)})), updatedAt:Date.now()};
+      deriveClose(u); n++; return u;
+    });
+    await persist(() => IDB.putMany(S.trades)); recompute(); render(); toast(`已重算 ${n} 筆`);
   },
   cloud:openCloud, syncnow:() => { scheduleSync(0); toast('開始同步'); },
   amode:() => { FB.mode = FB.mode === 'signup' ? 'signin' : 'signup'; openCloud(); },
